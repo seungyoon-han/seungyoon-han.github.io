@@ -3,6 +3,10 @@ const projects = [
   {
     category: "Hanji",
     works: [
+      "슬픈 눈을 보기까지 걸리는 시간 (2026)",
+      "새소리 (2026)",
+      "우주에서 지표로 떨어진 암석 (2026)",
+      "여행자 (2025)",
       "천천히 무너지는 중 (2026)",
       "금붕어 X마리가 연못에 생긴 날 (2025)",
       "네잎클로버 찾기 (2025)",
@@ -12,9 +16,6 @@ const projects = [
       "다자이후시사이후 (2025)",
       "사가토리이모토코자카초 (2025)",
       "이륜차 커튼 뒤엔 풀이 사라진 흙더미 (2025)",
-      "드로잉 (2025)",
-      "슬픈 눈을 보기까지 걸리는 시간 (2026)",
-      "새소리 (2026)",
       "딱지 (2023)",
       "죽은나무_시리즈 (2023)",
       "먹과 투명먹의 무늬 (2023)",
@@ -41,11 +42,58 @@ const projects = [
   }
 ].map((group, groupIndex) => ({
   category: group.category,
-  works: group.works.map((title, index) => ({
-    id: `${groupIndex}-${index}`,
-    title,
-    images: []
-  }))
+    works: group.works.map((title, index) => {
+
+    const imagePaths = {
+     "슬픈 눈을 보기까지 걸리는 시간": "the-time-it-takes-to-see-sad-eyes",
+     "새소리": "birdsong",
+     "천천히 무너지는 중": "slowly-collapsing",
+     "금붕어 X마리가 연못에 생긴 날": "the-day-x-goldfish-appeared-in-the-pond",
+     "네잎클로버 찾기": "finding-a-four-leaf-clover",
+     "독버섯이 지면 초록 기둥만 남는다": "when-poisonous-mushrooms-fall-only-green-stems-remain"
+    };
+
+    const workName = title.replace(/\s*\(\d{4}\)$/, "");
+const folder = imagePaths[workName];
+
+const captions = {
+  "슬픈 눈을 보기까지 걸리는 시간": [
+    "슬픈 눈을 보기까지 걸리는 시간, 2026, 순지에 먹, 75 × 190cm",
+    "The time it takes to see sad eyes, 2026, Ink on Sunji (Korean mulberry paper), 75 × 190cm"
+  ],
+  "새소리": [
+    "새소리, 2026, 순지에 먹, 24 × 36cm",
+    "Birdsong, 2026, Ink on Sunji (Korean mulberry paper), 24 × 36cm"
+  ],
+  "천천히 무너지는 중": [
+    "천천히 무너지는 중, 2026, 순지에 먹, 145 × 75cm",
+    "Slowly collapsing, 2026, Ink on Sunji (Korean mulberry paper), 145 × 75cm"
+  ],
+  "금붕어 X마리가 연못에 생긴 날": [
+    "금붕어 X마리가 연못에 생긴 날, 2025, 순지에 먹, 172.5 × 84cm",
+    "The day X goldfish appeared in the pond, 2025, Ink on Sunji (Korean mulberry paper), 172.5 × 84cm"
+  ],
+  "네잎클로버 찾기": [
+    "네잎클로버 찾기, 2025, 순지에 먹, 145 × 75cm",
+    "Finding a four-leaf clover, 2025, Ink on Sunji (Korean mulberry paper), 145 × 75cm"
+  ],
+  "독버섯이 지면 초록 기둥만 남는다": [
+    "독버섯이 지면 초록 기둥만 남는다, 2025, 순지에 먹, 145 × 75cm",
+    "When poisonous mushrooms fall, only green stems remain, 2025, Ink on Sunji (Korean mulberry paper), 145 × 75cm"
+  ]
+};
+
+    return {
+      id: `${groupIndex}-${index}`,
+      title,
+      images: folder
+        ? [{
+            src: `../assets/images/art/${folder}/01.jpeg`,
+            caption: (captions[workName] || []).join("\n")
+          }]
+        : []
+    };
+  })
 }));
 
 const statementHTML = `

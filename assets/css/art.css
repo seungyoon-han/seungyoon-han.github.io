@@ -43,9 +43,10 @@ button {
 }
 
 .sidebar h1 {
-  font-size: 42px;
+  font-size: 30px;
   font-weight: 400;
-  line-height: 1.2;
+  letter-spacing: 3px;
+  line-height: 36px;
   white-space: nowrap;
   margin: 0 20px 42px 0;
 }
@@ -54,7 +55,7 @@ button {
 .menu {
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 15px;
 }
 
 .menu button {
@@ -85,6 +86,16 @@ button {
   left: 0;
   right: 0;
   border-bottom: 1px solid #777;
+}
+
+/* 왼쪽 메뉴 가로선 */
+.menu button.active::after {
+  bottom: 8px;
+}
+
+/* 가운데 작품 제목 가로선 */
+.work-item.active::after {
+  bottom: 2px;
 }
 
 /* 홈 버튼 */
@@ -136,11 +147,14 @@ button {
 }
 
 .work-group h2 {
-  font-size: 23px;
+  font-size: 20px;
   font-weight: 400;
   font-style: italic;
+  color: #39465C;
   line-height: 1.25;
   margin: 0 0 20px;
+  position: relative;
+  top: 3px;
 }
 
 .work-item {
@@ -148,12 +162,12 @@ button {
   display: block;
   width: 100%;
   padding: 3px 15px 5px 0;
-  margin: 0 0 11px;
+  margin: 0 0 10px;
   border: 0;
   background: none;
   text-align: left;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 400;
   line-height: 1.45;
   overflow-wrap: anywhere;
@@ -192,16 +206,29 @@ button {
 
 .artwork-image {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: 85vh;
   height: auto;
   object-fit: contain;
+  margin: 0 auto;
 }
 
+/* 작품별 이미지 크기 */
+
+/* 금붕어 X마리가 연못에 생긴 날 */
+body:not(.video) .artwork-image[src*="/the-day-x-goldfish-appeared-in-the-pond/"] {
+  max-height: 95vh;
+}
+
+/* 작품 설명 */
 .artwork-caption {
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: 12px;
+  line-height: 1.6;
   text-align: center;
-  margin-top: 12px;
+  margin-top: 16px;
+  color: #777;
+  white-space: pre-line;
 }
 
 .image-placeholder {
@@ -212,6 +239,7 @@ button {
   color: #888;
   text-align: center;
   padding: 20px;
+}
 }
 
 /* 작가노트와 CV */
@@ -424,11 +452,11 @@ body:not(.video) .statement-date {
 
 /* ART 사이트 - 글씨 크기 및 자간 */
 body:not(.video) .sidebar h1 {
-  font-size: 42px;
+  font-size: 30px;
 }
 
 body:not(.video) .menu button {
-  font-size: 27px;
+  font-size: 21px;
   letter-spacing: 0.5px;
 }
 
@@ -471,3 +499,4 @@ body:not(.video) .contact-heading ~ p {
   height: 100%;
   object-fit: contain;
 }
+

@@ -6,7 +6,7 @@ const projects = [
       {
         id: "rem",
         title: "REM (Rapid Eye Movement)_꿈을 빌려 온 것들 (2026)",
-        images: []
+        media: []
       }
     ]
   },
@@ -16,7 +16,12 @@ const projects = [
       {
         id: "granhand",
         title: "GRANHAND_그랑핸드 (2026)",
-        images: []
+        media: [
+          {
+            type: "youtube",
+            id: "Z9bibJFKBF4"
+          }
+        ]
       }
     ]
   },
@@ -26,7 +31,12 @@ const projects = [
       {
         id: "ink",
         title: "Traces of Korea_Ink (2026)",
-        images: []
+        media: [
+          {
+            type: "youtube",
+            id: "9nJErXaEMnM"
+          }
+        ]
       }
     ]
   },
@@ -36,7 +46,12 @@ const projects = [
       {
         id: "stardust",
         title: "Stardust Cycle_별의 탄생과 죽음의 순환 (2025)",
-        images: []
+        media: [
+          {
+            type: "youtube",
+            id: "QtzLCSZLuKE"
+          }
+        ]
       }
     ]
   }
@@ -173,21 +188,60 @@ function selectWork(id) {
     button.classList.toggle("active", button.dataset.work === id);
   });
 
-  const images = work.images || [];
+  const media = work.media || [];
 
-  if (images.length) {
-    workContent.innerHTML = images.map(image => `
-      <figure class="artwork-figure">
-        <img
-          class="artwork-image"
-          src="${escapeHTML(image.src)}"
-          alt="${escapeHTML(work.title)}"
-        >
-        <figcaption class="artwork-caption">
-          ${escapeHTML(image.caption || "")}
-        </figcaption>
-      </figure>
-    `).join("");
+  if (media.length) {
+    workContent.innerHTML = media.map(item => {
+      if (item.type === "youtube") {
+  return `
+    <figure class="artwork-figure">
+      <iframe
+        class="artwork-video"
+        src="https://www.youtube-nocookie.com/embed/${escapeHTML(item.id)}"
+        title="${escapeHTML(work.title)}"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+    </figure>
+  `;
+}
+
+      if (item.type === "video") {
+        return `
+          <figure class="artwork-figure">
+            <video
+              class="artwork-video"
+              controls
+              playsinline
+              preload="metadata"
+            >
+              <source
+                src="${escapeHTML(item.src)}"
+                type="video/mp4"
+              >
+            </video>
+          </figure>
+        `;
+      }
+
+      if (item.type === "image") {
+        return `
+          <figure class="artwork-figure">
+            <img
+              class="artwork-image"
+              src="${escapeHTML(item.src)}"
+              alt="${escapeHTML(work.title)}"
+            >
+            <figcaption class="artwork-caption">
+              ${escapeHTML(item.caption || "")}
+            </figcaption>
+          </figure>
+        `;
+      }
+
+      return "";
+    }).join("");
   } else {
     workContent.innerHTML = `
       <div class="image-placeholder">

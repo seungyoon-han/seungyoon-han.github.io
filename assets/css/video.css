@@ -17,7 +17,7 @@ body.video {
 /* 왼쪽 상단 이름 */
 body.video .sidebar h1 {
   font-family: "Nanum Gothic", sans-serif;
-  font-size: 38px;
+  font-size: 30px;
   font-weight: 400;
 }
 
@@ -27,13 +27,14 @@ body.video .sidebar h1 {
 
 /* 메뉴 높이와 간격 */
 body.video .menu {
-  gap: 30px;
+  gap: 15px;
 }
 
 /* 메뉴 일반 상태 */
 body.video .menu button {
   height: 42px;
   flex: 0 0 42px;
+  font-size: 21px;
   font-weight: 300;
   letter-spacing: 0;
 }
@@ -54,10 +55,14 @@ body.video .menu button:hover:not(.active) {
    가운데 작품 목차
 ================================= */
 
-/* 작품 카테고리 */
+/* VIDEO 작품 카테고리 */
 body.video .work-group h2 {
-  font-weight: 300;
-  letter-spacing: 0;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.25;
+  color: #ADB2BA;
+  transform: translateY(-2px);
 }
 
 /* 작품 제목 - 일반 상태 */
@@ -135,3 +140,59 @@ body.video .contact-heading ~ p {
 .sidebar h1 {
   cursor: pointer;
 }
+
+/* =================================
+   VIDEO - ART 사이트와 시각적 정렬
+================================= */
+
+/* 왼쪽 상단 이름 */
+body.video .sidebar h1 {
+  font-size: 26px;
+  letter-spacing: 3px;
+    line-height: 36px;
+  position: relative;
+  top: 1px;
+  transform: none;
+}
+
+/* 왼쪽 메뉴 */
+body.video .menu button {
+  font-size: 18px;
+  line-height: 1.25;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  top: -2px;
+}
+
+/* Video 왼쪽 메뉴 가로선 */
+body.video .menu button.active::after {
+  bottom: 6px;
+}
+
+/* 가운데 작품 제목 */
+body.video .work-item {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* 카테고리 사이 간격 */
+body.video .work-group {
+  margin-bottom: 38px;
+}
+
+/* VIDEO 가운데 작품 목록 시작 위치 */
+body.video .work-list-inner {
+  padding-top: calc(var(--menu-baseline-top, 238px) + 10px);
+}
+
+.artwork-video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+  margin: 0 auto;
+  background: #000;
+}
+
