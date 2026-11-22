@@ -12,29 +12,28 @@ const projects = [
       "네잎클로버 찾기 (2025)",
       "독버섯이 지면 초록 기둥만 남는다 (2025)",
       "태양에 닿을 때까지 (2025)",
-      "사가니손인몬젠초진초 (2025)",
-      "다자이후시사이후 (2025)",
       "사가토리이모토코자카초 (2025)",
+      "다자이후시사이후 (2025)",
+      "사가니손인몬젠초진초 (2025)",
       "이륜차 커튼 뒤엔 풀이 사라진 흙더미 (2025)",
       "딱지 (2023)",
-      "죽은나무_시리즈 (2023)",
-      "먹과 투명먹의 무늬 (2023)",
-      "물자국 (2023)",
-      "얼음자국 (2023)",
-      "[ ], 화선지에 얼음과 투명먹 먹 (2023)",
-      "{ }, 옥당지에 얼음과 투명먹 먹 (2023)",
-      "[ ], 옥당지에 얼음과 먹 (2023)",
-      "< >, 화선지에 투명먹과 먹 (2023)",
-      "( ),화선지에 얼음 먹, 두 겹 (2023)",
-      "우주먼지와 아기별_시리즈 (2023)"
+      "물과 바람이 부는 (2023)",
+      "죽은나무 (2023)",
+      "우주먼지와 아기별 (2023)",
+      "｢ ｣ (2023)",
+      "[ ] (2023)",
+      "{ } (2023)",
+      "( ) (2023)",
+      "〔 〕(2023)",
+      "< > (2023)"
     ]
   },
   {
     category: "Suseok",
     works: [
+      "11월 5일– 손등 (2025)",
       "5월 17일– 분수 (2025)",
       "1월 22일– 예류 (2025)",
-      "11월 5일– 손등 (2025)",
       "11월 15일– 낙엽 (2025)",
       "사라진 뒤에 남은 것 (2025)",
       "등과 배 (2025)"
@@ -47,10 +46,28 @@ const projects = [
     const imagePaths = {
      "슬픈 눈을 보기까지 걸리는 시간": "the-time-it-takes-to-see-sad-eyes",
      "새소리": "birdsong",
+     "우주에서 지표로 떨어진 암석": "rock-fallen-from-space",
+     "여행자": "traveler",
      "천천히 무너지는 중": "slowly-collapsing",
      "금붕어 X마리가 연못에 생긴 날": "the-day-x-goldfish-appeared-in-the-pond",
      "네잎클로버 찾기": "finding-a-four-leaf-clover",
-     "독버섯이 지면 초록 기둥만 남는다": "when-poisonous-mushrooms-fall-only-green-stems-remain"
+     "독버섯이 지면 초록 기둥만 남는다": "when-poisonous-mushrooms-fall-only-green-stems-remain",
+     "태양에 닿을 때까지": "until-reaching-the-sun",
+     "사가니손인몬젠초진초": "saga-nisonin-monzen-chincho",
+     "다자이후시사이후": "dazaifu-shi-saifu",
+     "사가토리이모토코자카초": "saga-toriimoto-kozaka-cho",
+     "이륜차 커튼 뒤엔 풀이 사라진 흙더미": "a-mound-of-dirt",
+     "딱지": "ttakji",
+     "물과 바람이 부는": "where-water-and-wind-blow",
+     "죽은나무": "dead-tree",
+     "우주먼지와 아기별": "cosmic-dust-and-baby-stars",
+     "｢ ｣": "corner-brackets",
+     "{ }": "curly-brackets",
+     "[ ]": "square-brackets",
+     "( )": "round-brackets",
+     "〔 〕": "tortoise-shell-brackets",
+     "< >": "angle-brackets",
+     "11월 5일– 손등": "nov-5-back-of-hand"
     };
 
     const workName = title.replace(/\s*\(\d{4}\)$/, "");
@@ -64,6 +81,14 @@ const captions = {
   "새소리": [
     "새소리, 2026, 순지에 먹, 24 × 36cm",
     "Birdsong, 2026, Ink on Sunji (Korean mulberry paper), 24 × 36cm"
+  ],
+  "우주에서 지표로 떨어진 암석": [
+    "우주에서 지표로 떨어진 암석, 2026, 순지에 먹, 53 × 33.5cm",
+    "Rock fallen from space, 2026, Ink on Sunji (Korean mulberry paper), 53 × 33.5cm"
+  ],
+  "여행자": [
+  "여행자, 2025, 순지에 먹, 26 × 17.7cm",
+  "Traveler, 2025, Ink on Sunji (Korean mulberry paper), 26 × 17.7cm"
   ],
   "천천히 무너지는 중": [
     "천천히 무너지는 중, 2026, 순지에 먹, 145 × 75cm",
@@ -80,18 +105,93 @@ const captions = {
   "독버섯이 지면 초록 기둥만 남는다": [
     "독버섯이 지면 초록 기둥만 남는다, 2025, 순지에 먹, 145 × 75cm",
     "When poisonous mushrooms fall, only green stems remain, 2025, Ink on Sunji (Korean mulberry paper), 145 × 75cm"
+  ],
+  "태양에 닿을 때까지": [
+  "태양에 닿을 때까지, 2025, 순지에 먹, 124 × 75cm",
+  "Until reaching the sun, 2025, Ink on Sunji (Korean mulberry paper), 124 × 75cm"
+  ],
+  "사가니손인몬젠초진초": [
+  "사가니손인몬젠초진초, 2025, 순지에 먹, 145 × 75cm",
+  "Saga Nisonin Monzen Chincho, 2025, Ink on Sunji (Korean mulberry paper), 145 × 75cm"
+  ],
+  "다자이후시사이후": [
+  "다자이후시사이후, 2025, 순지에 먹, 145 × 75cm",
+  "Dazaifu-shi Saifu, 2025, Ink on Sunji (Korean mulberry paper), 145 × 75cm"
+  ],
+  "사가토리이모토코자카초": [
+  "사가토리이모토코자카초, 2025, 순지에 먹, 135 × 75cm",
+  "Saga Toriimoto Kozaka-cho, 2025, Ink on Sunji (Korean mulberry paper), 135 × 75cm"
+  ],
+  "이륜차 커튼 뒤엔 풀이 사라진 흙더미": [
+  "이륜차 커튼 뒤엔 풀이 사라진 흙더미, 2025, 순지에 먹, 180 × 75cm",
+  "A Mound of Dirt Stripped of Grass Behind the Two-Wheeler Curtain, 2025, Ink on Sunji (Korean mulberry paper), 180 × 75cm"
+  ],
+  "딱지": [
+  "딱지, 2023, 장지에 수묵, 130.3 × 97.0cm",
+  "Ttakji, 2023, Ink on Jangji (traditional Korean paper), 130.3 × 97.0cm"
+  ],
+  "물과 바람이 부는": [
+  "물과 바람이 부는, 2023, 장지에 수묵, 91.0 × 60.6cm",
+  "Where Water and Wind Blow, 2023, Ink on Jangji (traditional Korean paper), 91.0 × 60.6cm"
+  ],
+  "죽은나무": [
+  "죽은나무, 2023, 장지에 얼음과 먹, 각 24.2 × 34.8cm",
+  "Dead Tree, 2023, Ice and ink on Jangji (traditional Korean paper), 24.2 × 34.8cm each"
+  ],
+  "우주먼지와 아기별": [
+  "우주먼지와 아기별, 2023, 화선지에 얼음과 먹, 각 25.5 × 17.5cm",
+  "Cosmic Dust and Baby Stars, 2023, Ice and ink on Korean paper, 25.5 × 17.5cm each"
+  ],
+  "｢ ｣": [
+  "｢ ｣, 2023, 화선지에 얼음과 투명먹, 먹, 20 × 20cm",
+  "｢ ｣, 2023, Ice, transparent ink, and black ink on Hwaseonji (traditional Korean paper), 20 × 20cm"
+  ],
+  "{ }": [
+  "{ }, 2023, 옥당지에 얼음과 투명먹, 먹, 40 × 40cm",
+  "{ }, 2023, Ice, transparent ink, and black ink on Okdangji (traditional Korean paper), 40 × 40cm"
+  ],
+  "[ ]": [
+  "[ ], 2023, 옥당지에 얼음과 투명먹, 먹, 25 × 25cm",
+  "[ ], 2023, Ice, transparent ink, and black ink on Okdangji (traditional Korean paper), 25 × 25cm"
+  ],
+  "( )": [
+  "( ), 2023, 화선지에 얼음과 먹, 15 × 15cm",
+  "( ), 2023, Ice and ink on Hwaseonji (traditional Korean paper), 15 × 15cm"
+  ],
+  "〔 〕": [
+  "〔 〕, 2023, 화선지에 얼음과 투명먹, 먹, 10 × 10cm",
+  "〔 〕, 2023, Ice, transparent ink, and black ink on Hwaseonji (traditional Korean paper), 10 × 10cm"
+  ],
+  "< >": [
+  "< >, 2023, 화선지에 투명먹과 먹, 지름 15cm",
+  "< >, 2023, Transparent ink and black ink on Hwaseonji (traditional Korean paper), Ø 15cm"
+  ],
+  "11월 5일– 손등": [
+  "11월 5일– 손등, 2025, 바스우드, 순지에 먹, 8.4 × 7.5 × 1cm",
+  "November 5 – Back of Hand, 2025, Basswood and ink on Sunji (Korean mulberry paper), 8.4 × 7.5 × 1cm"
   ]
+
 };
 
     return {
       id: `${groupIndex}-${index}`,
       title,
       images: folder
-        ? [{
-            src: `../assets/images/art/${folder}/01.jpeg`,
-            caption: (captions[workName] || []).join("\n")
-          }]
-        : []
+  ? (["우주먼지와 아기별", "죽은나무", "11월 5일– 손등"].includes(workName)
+      ? Array.from(
+          { length: workName === "우주먼지와 아기별" ? 8 : workName === "11월 5일– 손등" ? 7 : 6 },
+            (_, i) => ({
+            src: `../assets/images/art/${folder}/${String(i + 1).padStart(2, "0")}.jpeg`,
+            caption: workName === "11월 5일– 손등" && i < 6
+              ? ""
+              : (captions[workName] || []).join("\n")
+          })
+        )
+      : [{
+          src: `../assets/images/art/${folder}/01.jpeg`,
+          caption: (captions[workName] || []).join("\n")
+        }])
+  : []
     };
   })
 }));
@@ -134,8 +234,8 @@ const aboutHTML = `
     </div>
 
     <h2 class="contact-heading">Contact</h2>
-    <p>Instagram | @han.s.yoon_archive</p>
-    <p>Email | sungyun.ham@gmail.com</p>
+    <p>Instagram | <a href="https://www.instagram.com/han.s.yoon_archive/" target="_blank" rel="noopener noreferrer">@han.s.yoon_archive</a></p>
+    <p>Email | <a href="mailto:sungyun.ham@gmail.com">sungyun.ham@gmail.com</a></p>
   </div>
 `;
 
@@ -205,13 +305,26 @@ function showSection(section) {
       container.appendChild(heading);
 
       group.works.forEach(work => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "work-item";
-        button.dataset.work = work.id;
-        button.textContent = work.title;
-        container.appendChild(button);
-      });
+       const button = document.createElement("button");
+       button.type = "button";
+       button.className = "work-item";
+       button.dataset.work = work.id;
+       button.textContent = work.title;
+
+  if (work.title.startsWith("｢")) {
+    button.classList.add("first-bracket");
+  }
+
+  if (work.title.startsWith("〔")) {
+    button.classList.add("fifth-bracket");
+  }
+
+  if (work.title.startsWith("{")) {
+    button.classList.add("curly-bracket");
+  }
+
+  container.appendChild(button);
+  });
 
       inner.appendChild(container);
     });
@@ -243,29 +356,59 @@ function selectWork(id) {
 
   const images = work.images || [];
 
-  if (images.length) {
-    workContent.innerHTML = images.map(image => `
+if (images.length) {
+
+  // 우주먼지와 아기별 - 4열 × 2행
+  if (
+  work.title === "우주먼지와 아기별 (2023)" ||
+  work.title === "죽은나무 (2023)"
+) {
+    workContent.innerHTML = `
       <figure class="artwork-figure">
-        <img
-          class="artwork-image"
-          src="${escapeHTML(image.src)}"
-          alt="${escapeHTML(work.title)}"
-        >
+        <div class="${work.title === "죽은나무 (2023)" ? "dead-tree-grid" : "cosmic-grid"}">
+          ${images.map(image => `
+            <img
+              src="${escapeHTML(image.src)}"
+              alt="${escapeHTML(work.title)}"
+            >
+          `).join("")}
+        </div>
         <figcaption class="artwork-caption">
-          ${escapeHTML(image.caption || "")}
+          ${escapeHTML(images[0].caption || "")}
         </figcaption>
       </figure>
-    `).join("");
-  } else {
-    workContent.innerHTML = `
-      <div class="image-placeholder">
-        ${escapeHTML(work.title)}
-        <p>작품 이미지를 추가할 예정입니다.</p>
-      </div>
     `;
+
+  } else {
+
+    // 기존 작품 이미지 표시
+workContent.innerHTML = images.map((image, i) => `
+  <figure class="artwork-figure">
+    <img
+      class="artwork-image image-${i + 1}"
+      src="${escapeHTML(image.src)}"
+      alt="${escapeHTML(work.title)}"
+    >
+    ${image.caption ? `
+      <figcaption class="artwork-caption">
+        ${escapeHTML(image.caption)}
+      </figcaption>
+    ` : ""}
+  </figure>
+`).join("");
+
   }
 
-  workContent.scrollTop = 0;
+} else {
+  workContent.innerHTML = `
+    <div class="image-placeholder">
+      ${escapeHTML(work.title)}
+      <p>작품 이미지를 추가할 예정입니다.</p>
+    </div>
+  `;
+}
+
+workContent.scrollTop = 0;
 }
 
 menuButtons.forEach(button => {

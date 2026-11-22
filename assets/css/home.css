@@ -1,5 +1,7 @@
+/* =================================
+   기본 설정
+================================= */
 
-/* 기본 설정 */
 * {
   box-sizing: border-box;
 }
@@ -17,7 +19,10 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* 홈페이지 전체 */
+/* =================================
+   홈페이지 레이아웃
+================================= */
+
 .home {
   position: relative;
   width: 100%;
@@ -25,7 +30,7 @@ body {
   min-height: 500px;
 }
 
-/* 이름 - ART 모드 */
+/* 왼쪽 상단 이름 */
 .home-title {
   position: absolute;
   top: 48px;
@@ -39,7 +44,7 @@ body {
   color: #aaa;
 }
 
-/* 중앙 이미지 및 메뉴 */
+/* 중앙 영역 */
 .home-center {
   position: absolute;
   top: 50%;
@@ -53,21 +58,23 @@ body {
 
 /* 회전하는 돌 */
 .stone {
+  display: block;
   width: 220px;
   max-width: 65vw;
   height: auto;
-  display: block;
   object-fit: contain;
+  transform: translateY(-10px);
 }
 
-/* 메뉴 */
+/* 중앙 메뉴 */
 .home-nav {
-  width: 100%;
-  height: 50px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 80%;
+  height: 50px;
   margin-top: 25px;
+  transform: translateY(10px);
 }
 
 .home-nav a {
@@ -80,22 +87,21 @@ body {
   transition: color 0.25s ease;
 }
 
-/* VIDEO 모드 */
+/* =================================
+   VIDEO 모드
+================================= */
+
 body.video-mode {
   background-color: #000;
   color: #fff;
   font-family: "Noto Sans KR", sans-serif;
 }
 
-/* 이름 - VIDEO 모드 */
 body.video-mode .home-title {
+  top: 49px;
   font-family: "Nanum Gothic", sans-serif;
   font-size: 26px;
-  font-weight: 400;
-  letter-spacing: 3px;
-  line-height: 36px;
   color: #666;
-  top: 49px;
 }
 
 body.video-mode .home-nav a {
@@ -105,47 +111,37 @@ body.video-mode .home-nav a {
   transform: translateY(-1px);
 }
 
-/* 모바일 */
+/* =================================
+   모바일
+================================= */
+
 @media (max-width: 680px) {
 
-  /* ART 이름 */
   .home-title {
     top: 30px;
     left: 20px;
     font-size: 24px;
   }
 
-  /* VIDEO 이름 */
   body.video-mode .home-title {
     top: 31px;
     font-size: 22px;
   }
 
-  /* 중앙 영역 */
-  .home-center {
-    width: 90vw;
-  }
-
-  /* 돌 이미지 */
   .stone {
     width: 190px;
-    max-width: 65vw;
   }
 
-  /* 메뉴 간격 */
   .home-nav {
     height: 40px;
     margin-top: 20px;
   }
 
-  /* ART WORKS */
   .home-nav a {
     font-size: 22px;
   }
 
-  /* VIDEO WORKS */
   body.video-mode .home-nav a {
     font-size: 20px;
-    transform: translateY(-1px);
   }
 }

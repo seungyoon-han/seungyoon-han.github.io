@@ -81,8 +81,8 @@ const aboutHTML = `
     </div>
 
     <h2 class="contact-heading">Contact</h2>
-    <p>Instagram | @han.s.yoon_archive</p>
-    <p>Email | sungyun.ham@gmail.com</p>
+    <p>Instagram | <a href="https://www.instagram.com/han.s._yoon/" target="_blank" rel="noopener noreferrer">@han.s._yoon</a></p>
+    <p>Email | <a href="mailto:sungyun.ham@gmail.com">sungyun.ham@gmail.com</a></p>
   </div>
 `;
 

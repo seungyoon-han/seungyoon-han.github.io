@@ -33,8 +33,8 @@ button {
 
 /* 왼쪽 메뉴 */
 .sidebar {
-  width: 390px;
-  flex: 0 0 390px;
+  width: 350px;
+  flex: 0 0 350px;
   min-width: 0;
   border-right: 1px solid #777;
   padding: 48px 0 24px 60px;
@@ -130,8 +130,8 @@ button {
 }
 
 .layout.works-mode .work-list {
-  width: 390px;
-  flex-basis: 390px;
+  width: 350px;
+  flex-basis: 350px;
   border-right: 1px solid #777;
   overflow-y: auto;
   overflow-x: hidden;
@@ -220,6 +220,109 @@ button {
 body:not(.video) .artwork-image[src*="/the-day-x-goldfish-appeared-in-the-pond/"] {
   max-height: 95vh;
 }
+/* 우주에서 지표로 떨어진 암석 이미지 크기 */
+body:not(.video) .artwork-image[src*="/rock-fallen-from-space/"] {
+  max-height: 84vh;
+}
+/* 여행자 이미지 크기 */
+body:not(.video) .artwork-image[src*="/traveler/"] {
+  max-height: 65vh;
+}
+/* 태양에 닿을 때까지 이미지 크기 */
+body:not(.video) .artwork-image[src*="/until-reaching-the-sun/"] {
+  max-height: 72vh;
+}
+/* 사가토리이모토코자카초 */
+body:not(.video) .artwork-image[src*="/saga-toriimoto-kozaka-cho/"] {
+  max-height: 79vh;
+}
+/* 우주먼지와 아기별 - 4열 × 2행 */
+.cosmic-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  width: 95%;
+  margin: 0 auto;
+}
+/* 새소리 */
+body:not(.video) .artwork-image[src*="/birdsong/"] {
+  max-height: 60vh;
+}
+/* 물과 바람이 부는 */
+body:not(.video) .artwork-image[src*="/where-water-and-wind-blow/"] {
+  max-height: 55vh;
+}
+
+/* 괄호 작품 6개 이미지 크기 */
+/* ｢ ｣ */
+body:not(.video) .artwork-image[src*="/corner-brackets/"] {
+  max-height: 45vh;
+}
+/* { } */
+body:not(.video) .artwork-image[src*="/curly-brackets/"] {
+  max-height: 55vh;
+}
+/* [ ] */
+body:not(.video) .artwork-image[src*="/square-brackets/"] {
+  max-height: 50vh;
+}
+/* ( ) */
+body:not(.video) .artwork-image[src*="/round-brackets/"] {
+  max-height: 40vh;
+}
+/* 〔 〕 */
+body:not(.video) .artwork-image[src*="/tortoise-shell-brackets/"] {
+  max-height: 35vh;
+}
+/* < > */
+body:not(.video) .artwork-image[src*="/angle-brackets/"] {
+  max-height: 40vh;
+}
+
+/* 11월 5일– 손등 : 사진별 크기 */
+.artwork-image[src*="/nov-5-back-of-hand/"].image-1 {
+  max-height: 45vh;
+}
+.artwork-image[src*="/nov-5-back-of-hand/"].image-2 {
+  max-height: 38vh;
+}
+.artwork-image[src*="/nov-5-back-of-hand/"].image-3 {
+  max-height: 38vh;
+}
+.artwork-image[src*="/nov-5-back-of-hand/"].image-4 {
+  max-height: 38vh;
+}
+.artwork-image[src*="/nov-5-back-of-hand/"].image-5 {
+  max-height: 38vh;
+}
+.artwork-image[src*="/nov-5-back-of-hand/"].image-6 {
+  max-height: 38vh;
+}
+.artwork-image[src*="/nov-5-back-of-hand/"].image-7 {
+  max-height: 18vh;
+}
+
+.cosmic-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 죽은나무 - 2열 × 3행 */
+.dead-tree-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 35px;
+  width: 60%;
+  margin: 0 auto;
+}
+
+.dead-tree-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 
 /* 작품 설명 */
 .artwork-caption {
@@ -239,7 +342,6 @@ body:not(.video) .artwork-image[src*="/the-day-x-goldfish-appeared-in-the-pond/"
   color: #888;
   text-align: center;
   padding: 20px;
-}
 }
 
 /* 작가노트와 CV */
@@ -272,6 +374,17 @@ body:not(.video) .artwork-image[src*="/the-day-x-goldfish-appeared-in-the-pond/"
 
 .contact-heading {
   margin-top: 70px !important;
+}
+
+/* Contact 링크 */
+.contact-heading ~ p a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.contact-heading ~ p a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* 버튼 포커스 */
@@ -500,3 +613,26 @@ body:not(.video) .contact-heading ~ p {
   object-fit: contain;
 }
 
+/* 첫 번째 괄호 - 호버 및 선택 시 굵기 */
+body:not(.video) .work-item.first-bracket:hover,
+body:not(.video) .work-item.first-bracket.active {
+  -webkit-text-stroke: 0.4px currentColor;
+}
+
+/* 다섯 번째 괄호 - 왼쪽 시작 위치 조정 */
+body:not(.video) .work-item.fifth-bracket {
+  text-indent: -7px;
+}
+
+/* 중괄호 작품만 왼쪽으로 이동 */
+body:not(.video) .work-item.curly-bracket {
+  text-indent: -2px;
+}
+
+.artwork-figure:has(.artwork-image[src*="/nov-5-back-of-hand/"]) {
+  margin-bottom: 35px;
+}
+/* 손등 1번과 2번 이미지 사이 간격 */
+.artwork-figure:has(.artwork-image[src*="/nov-5-back-of-hand/01.jpeg"]) {
+  margin-bottom: 60px;
+}
