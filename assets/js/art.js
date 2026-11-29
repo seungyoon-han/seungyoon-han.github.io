@@ -67,7 +67,12 @@ const projects = [
      "( )": "round-brackets",
      "〔 〕": "tortoise-shell-brackets",
      "< >": "angle-brackets",
-     "11월 5일– 손등": "nov-5-back-of-hand"
+     "11월 5일– 손등": "nov-5-back-of-hand",
+     "5월 17일– 분수": "may-17-fountain",
+     "1월 22일– 예류": "jan-22-yehliu",
+     "11월 15일– 낙엽": "nov-15-fallen-leaf",
+     "사라진 뒤에 남은 것": "what-remains-after-disappearing",
+     "등과 배": "back-and-belly"
     };
 
     const workName = title.replace(/\s*\(\d{4}\)$/, "");
@@ -169,22 +174,54 @@ const captions = {
   "11월 5일– 손등": [
   "11월 5일– 손등, 2025, 바스우드, 순지에 먹, 8.4 × 7.5 × 1cm",
   "November 5 – Back of Hand, 2025, Basswood and ink on Sunji (Korean mulberry paper), 8.4 × 7.5 × 1cm"
+  ],
+  "5월 17일– 분수": [
+  "5월 17일– 분수, 2025, 바스우드, 순지에 먹, 20.3 × 7.5 × 1cm",
+  "May 17 – Fountain, 2025, Basswood and ink on Sunji (Korean mulberry paper), 20.3 × 7.5 × 1cm"
+  ],
+  "1월 22일– 예류": [
+  "1월 22일– 예류, 2025, 바스우드, 순지에 먹, 12.5 × 7.7 × 1cm",
+  "January 22 – Yehliu, 2025, Basswood and ink on Sunji (Korean mulberry paper), 12.5 × 7.7 × 1cm"
+  ],
+  "11월 15일– 낙엽": [
+  "11월 15일– 낙엽, 2025, 바스우드, 순지에 먹, 17.8 × 7.7 × 1cm",
+  "November 15 – Fallen Leaf, 2025, Basswood and ink on Sunji (Korean mulberry paper), 17.8 × 7.7 × 1cm"
+  ],
+  "사라진 뒤에 남은 것": [
+  "사라진 뒤에 남은 것, 2025, 종이죽에 먹, 3.2 × 2 × 2cm",
+  "What Remains After Disappearing, 2025, Ink on papier-mâché, 3.2 × 2 × 2cm"
+  ],
+  "등과 배": [
+  "등과 배, 2025, 종이죽에 먹, 6 × 5 × 3.3cm",
+  "Back and Belly, 2025, Ink on papier-mâché, 6 × 5 × 3.3cm"
   ]
-
 };
 
     return {
       id: `${groupIndex}-${index}`,
       title,
       images: folder
-  ? (["우주먼지와 아기별", "죽은나무", "11월 5일– 손등"].includes(workName)
+  ? (["우주먼지와 아기별", "죽은나무", "11월 5일– 손등", "5월 17일– 분수", "1월 22일– 예류", "11월 15일– 낙엽", "사라진 뒤에 남은 것", "등과 배"].includes(workName)
       ? Array.from(
-          { length: workName === "우주먼지와 아기별" ? 8 : workName === "11월 5일– 손등" ? 7 : 6 },
+          {
+           length: workName === "우주먼지와 아기별" ? 8
+           : ["11월 5일– 손등", "등과 배"].includes(workName) ? 7
+           : ["1월 22일– 예류", "사라진 뒤에 남은 것"].includes(workName) ? 5
+           : workName === "11월 15일– 낙엽" ? 4
+           : 6
+          },
             (_, i) => ({
             src: `../assets/images/art/${folder}/${String(i + 1).padStart(2, "0")}.jpeg`,
-            caption: workName === "11월 5일– 손등" && i < 6
-              ? ""
-              : (captions[workName] || []).join("\n")
+            caption: (
+             (workName === "11월 5일– 손등" && i < 6) ||
+             (workName === "5월 17일– 분수" && i < 5) ||
+             (workName === "1월 22일– 예류" && i < 4) ||
+             (workName === "11월 15일– 낙엽" && i < 3) ||
+             (workName === "사라진 뒤에 남은 것" && i < 4) ||
+             (workName === "등과 배" && i < 6)
+            )
+            ? ""
+            : (captions[workName] || []).join("\n")
           })
         )
       : [{

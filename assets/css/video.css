@@ -92,6 +92,9 @@ body.video .text-section h2,
 body.video .text-section h3 {
   font-weight: 300;
 }
+body.video .text-section h2 {
+  color: #ADB2BA;
+}
 
 /* =================================
    선 색상
@@ -105,6 +108,38 @@ body.video .layout.works-mode .work-list {
 body.video .menu button.active::after,
 body.video .work-item.active::after {
   border-color: #aaa;
+}
+
+/* =================================
+   VIDEO - ART DESCRIPTION
+================================= */
+
+body.video .video-statement {
+  max-width: 900px;
+}
+
+body.video .video-statement h2 {
+  font-size: 18px;
+  margin-bottom: 58px;
+}
+
+body.video .video-statement .statement-body {
+  font-size: 14px;
+  line-height: 1.85;
+  padding-left: 55px;
+  padding-right: 25px;
+}
+
+body.video .video-statement .statement-body p {
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0 0 26px;
+  text-indent: 0em;
+}
+
+/* 국문과 영문 설명 사이 간격 */
+body.video .video-statement .statement-body [lang="en"] {
+  margin-top: 55px;
 }
 
 /* =================================
@@ -196,3 +231,387 @@ body.video .work-list-inner {
   background: #000;
 }
 
+/* GRANHAND - 2열 스틸컷 배치 */
+body.video .work-content:has(.artwork-image[src*="/granhand/"]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 25px;
+  row-gap: 28px;
+  align-content: start;
+}
+
+/* GRANHAND - 영상은 전체 너비 유지 */
+body.video .work-content:has(.artwork-image[src*="/granhand/"])
+.artwork-figure:has(.artwork-video) {
+  grid-column: 1 / -1;
+  margin-bottom: 30px;
+}
+
+/* GRANHAND - 스틸컷 크기 */
+body.video .artwork-image[src*="/granhand/"] {
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+  height: auto;
+}
+
+/* GRANHAND - 이미지 여백 */
+body.video .artwork-figure:has(.artwork-image[src*="/granhand/"]) {
+  margin: 0;
+}
+
+/* GRANHAND - 빈 캡션 숨기기 */
+body.video .artwork-figure:has(.artwork-image[src*="/granhand/"]) .artwork-caption {
+  display: none;
+}
+
+/* GRANHAND - 첫 번째와 마지막 스틸컷 단독 배치 */
+body.video .artwork-figure:has(.artwork-image[src*="/granhand/01.jpeg"]),
+body.video .artwork-figure:has(.artwork-image[src*="/granhand/14.jpeg"]) {
+  grid-column: 1 / -1;
+  width: 80%;
+  margin: 0 auto;
+}
+/* GRANHAND - 첫 번째 이미지 아래 여백 */
+body.video .artwork-figure:has(.artwork-image[src*="/granhand/01.jpeg"]) {
+  margin-bottom: 35px;
+}
+/* GRANHAND - 마지막 이미지 위 여백 */
+body.video .artwork-figure:has(.artwork-image[src*="/granhand/14.jpeg"]) {
+  margin-top: 23px;
+}
+
+/* 영상 하단 작품 정보 */
+body.video .video-project-caption {
+  margin-top: 16px;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.8;
+  letter-spacing: 0.3px;
+  color: #aaa;
+  text-align: left;
+}
+
+/* 영상 작품 제목 */
+body.video .video-project-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #eee;
+  margin-bottom: 5px;
+}
+
+/* 제작 도구 정보 */
+body.video .video-project-tools {
+  margin-top: 12px;
+}
+
+/* 스틸컷 하단 작품 설명 */
+body.video .video-project-description {
+  grid-column: 1 / -1;
+  width: 80%;
+  margin: 45px auto 30px;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.9;
+  letter-spacing: 0.2px;
+  color: #ccc;
+  text-align: left;
+}
+
+/* 작품 설명 제목 */
+body.video .video-project-description h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #eee;
+  margin: 0 0 20px;
+}
+
+/* 작품 설명 문단 간격 */
+body.video .video-project-description p {
+  margin: 0 0 14px;
+}
+
+/* 한글과 영어 설명 사이 간격 */
+body.video .video-project-description [lang="en"] {
+  margin-top: 35px;
+}
+
+/* =================================
+   STARDUST - 스틸컷 배치
+================================= */
+
+/* 전체 기본 배치 */
+body.video .work-content:has(.artwork-image[src*="/stardust-cycle/"]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 25px;
+  row-gap: 26px;
+  align-content: start;
+}
+
+/* 영상 전체 너비 */
+body.video .work-content:has(.artwork-image[src*="/stardust-cycle/"])
+.artwork-figure:has(.artwork-video) {
+  grid-column: 1 / -1;
+  margin-bottom: 30px;
+}
+
+/* 기본 이미지 크기 */
+body.video .artwork-image[src*="/stardust-cycle/"] {
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+  height: auto;
+}
+
+/* 기본 이미지 여백 */
+body.video .artwork-figure:has(.artwork-image[src*="/stardust-cycle/"]) {
+  margin: 0;
+  min-width: 0;
+}
+
+/* 빈 캡션 숨기기 */
+body.video .artwork-figure:has(.artwork-image[src*="/stardust-cycle/"]) .artwork-caption {
+  display: none;
+}
+
+/* =================================
+   01~04번 이미지
+================================= */
+
+body.video .stardust-group-01 {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 82%;
+  justify-self: center;
+  column-gap: 25px;
+  row-gap: 26px;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* =================================
+   05번 이미지 단독 배치
+================================= */
+
+body.video .artwork-figure:has(.artwork-image[src*="/stardust-cycle/05.jpeg"]) {
+  grid-column: 1 / -1;
+  width: 63%;
+  margin: 10px auto 0;
+}
+
+/* =================================
+   06~11번 이미지
+================================= */
+
+body.video .stardust-group-02 {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 82%;
+  justify-self: center;
+  column-gap: 25px;
+  row-gap: 26px;
+  margin-top: 20px;
+  margin-bottom: 15px;
+}
+
+/* =================================
+   12번 이미지 단독 배치
+================================= */
+
+body.video .artwork-figure:has(.artwork-image[src*="/stardust-cycle/12.jpeg"]) {
+  grid-column: 1 / -1;
+  width: 72%;
+  margin: 20px auto 20px;
+}
+
+/* =================================
+   15번 이미지 단독 배치
+================================= */
+
+body.video .artwork-figure:has(.artwork-image[src*="/stardust-cycle/15.jpeg"]) {
+  grid-column: 1 / -1;
+  width: 72%;
+  margin: 30px auto 30px;
+}
+
+/* =================================
+   13~14번, 16~23번 기본 이미지
+================================= */
+
+body.video .work-content > .artwork-figure:has(.artwork-image[src*="/stardust-cycle/"]):not(
+  :has(.artwork-image[src*="/stardust-cycle/05.jpeg"],
+       .artwork-image[src*="/stardust-cycle/12.jpeg"],
+       .artwork-image[src*="/stardust-cycle/15.jpeg"])
+) {
+  width: calc(90% + 12.5px);
+}
+
+body.video .work-content > .artwork-figure:has(
+  .artwork-image[src*="/stardust-cycle/13.jpeg"],
+  .artwork-image[src*="/stardust-cycle/16.jpeg"],
+  .artwork-image[src*="/stardust-cycle/18.jpeg"],
+  .artwork-image[src*="/stardust-cycle/20.jpeg"],
+  .artwork-image[src*="/stardust-cycle/22.jpeg"]
+) {
+  justify-self: end;
+}
+
+body.video .work-content > .artwork-figure:has(
+  .artwork-image[src*="/stardust-cycle/14.jpeg"],
+  .artwork-image[src*="/stardust-cycle/17.jpeg"],
+  .artwork-image[src*="/stardust-cycle/19.jpeg"],
+  .artwork-image[src*="/stardust-cycle/21.jpeg"],
+  .artwork-image[src*="/stardust-cycle/23.jpeg"]
+) {
+  justify-self: start;
+}
+
+/* STARDUST - 20번 이미지 단독 배치 */
+body.video .artwork-figure:has(.artwork-image[src*="/stardust-cycle/20.jpeg"]) {
+  grid-column: 1 / -1;
+  width: 72%;
+  margin: 30px auto 30px;
+  justify-self: center;
+}
+
+/* STARDUST - 21~24번 이미지 정렬 */
+body.video .work-content > .artwork-figure:has(
+  .artwork-image[src*="/stardust-cycle/21.jpeg"],
+  .artwork-image[src*="/stardust-cycle/23.jpeg"]
+) {
+  justify-self: end;
+}
+
+body.video .work-content > .artwork-figure:has(
+  .artwork-image[src*="/stardust-cycle/22.jpeg"],
+  .artwork-image[src*="/stardust-cycle/24.jpeg"]
+) {
+  justify-self: start;
+}
+
+/* STARDUST - 작품 설명 너비 조정 */
+body.video .work-content:has(.artwork-image[src*="/stardust-cycle/"])
+.video-project-description {
+  width: 92%;
+}
+
+/* =================================
+   TRACES OF KOREA_INK - 스틸컷 배치
+================================= */
+
+body.video .work-content:has(.artwork-image[src*="/traces-of-korea-ink/"]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 25px;
+  row-gap: 26px;
+  align-content: start;
+}
+
+/* 유튜브 영상 */
+body.video .work-content:has(.artwork-image[src*="/traces-of-korea-ink/"])
+.artwork-figure:has(.artwork-video) {
+  grid-column: 1 / -1;
+  margin-bottom: 30px;
+}
+
+/* 이미지 크기 */
+body.video .artwork-image[src*="/traces-of-korea-ink/"] {
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+  height: auto;
+}
+
+/* 이미지 기본 여백 */
+body.video .artwork-figure:has(.artwork-image[src*="/traces-of-korea-ink/"]) {
+  margin: 0;
+  min-width: 0;
+}
+
+/* 이미지 개별 캡션 숨기기 */
+body.video .artwork-figure:has(.artwork-image[src*="/traces-of-korea-ink/"])
+.artwork-caption {
+  display: none;
+}
+
+/* 01, 06, 15, 20, 25번 이미지 단독 배치 */
+body.video .artwork-figure:has(
+  .artwork-image[src*="/traces-of-korea-ink/01.jpeg"],
+  .artwork-image[src*="/traces-of-korea-ink/06.jpeg"],
+  .artwork-image[src*="/traces-of-korea-ink/13.jpeg"],
+  .artwork-image[src*="/traces-of-korea-ink/18.jpeg"],
+  .artwork-image[src*="/traces-of-korea-ink/23.jpeg"]
+) {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0 auto;
+}
+
+
+/* 마지막 이미지 크기 및 추가 여백 */
+body.video .artwork-figure:has(
+  .artwork-image[src*="/traces-of-korea-ink/23.jpeg"]
+) {
+  width: 75%;
+  margin: 20px auto;
+}
+
+/* =================================
+   TRACES OF KOREA_INK - 음악 출처
+================================= */
+
+body.video .ink-music-credits {
+  margin-top: 20px;
+}
+
+body.video .ink-credit-title {
+  font-weight: 500;
+  color: #eee;
+  margin-bottom: 5px;
+}
+
+body.video .ink-music-notice {
+  margin-top: 12px;
+  font-size: 11px;
+  color: #888;
+}
+
+/* =================================
+   TRACES OF KOREA_INK - 작품 설명
+================================= */
+
+body.video .work-content:has(.artwork-image[src*="/traces-of-korea-ink/"])
+.video-project-description {
+  width: 100%;
+}
+
+/* =================================
+   GWANGHWAMUN - 미디어 파사드
+================================= */
+
+body.video .ink-facade-section {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 20px auto 30px;
+  min-width: 0;
+}
+
+body.video .ink-facade-heading {
+  font-size: 14px;
+  font-weight: 500;
+  color: #eee;
+  margin: 0 0 20px;
+}
+
+body.video .ink-facade-section .artwork-figure {
+  width: 100%;
+  margin: 0;
+}
+
+body.video .ink-facade-section .ink-facade-description {
+  width: 100%;
+  margin: 35px auto 30px;
+}

@@ -33,8 +33,8 @@ button {
 
 /* 왼쪽 메뉴 */
 .sidebar {
-  width: 350px;
-  flex: 0 0 350px;
+  width: 320px;
+  flex: 0 0 320px;
   min-width: 0;
   border-right: 1px solid #777;
   padding: 48px 0 24px 60px;
@@ -130,12 +130,12 @@ button {
 }
 
 .layout.works-mode .work-list {
-  width: 350px;
-  flex-basis: 350px;
+  width: 320px;
+  flex-basis: 320px;
   border-right: 1px solid #777;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 0 0 35px 60px;
+  padding: 0 0 35px 40px;
 }
 
 .work-list-inner {
@@ -302,6 +302,97 @@ body:not(.video) .artwork-image[src*="/angle-brackets/"] {
   max-height: 18vh;
 }
 
+/* 5월 17일– 분수 : 사진별 크기 */
+.artwork-image[src*="/may-17-fountain/"].image-1 {
+  max-height: 65vh;
+}
+.artwork-image[src*="/may-17-fountain/"].image-2 {
+  max-height: 60vh;
+}
+.artwork-image[src*="/may-17-fountain/"].image-3 {
+  max-height: 60vh;
+}
+.artwork-image[src*="/may-17-fountain/"].image-4 {
+  max-height: 60vh;
+}
+.artwork-image[src*="/may-17-fountain/"].image-5 {
+  max-height: 60vh;
+}
+.artwork-image[src*="/may-17-fountain/"].image-6 {
+  max-height: 15vh;
+}
+
+/* 1월 22일– 예류 : 사진별 크기 */
+.artwork-image[src*="/jan-22-yehliu/"].image-1 {
+  max-height: 50vh;
+}
+.artwork-image[src*="/jan-22-yehliu/"].image-2 {
+  max-height: 48vh;
+}
+.artwork-image[src*="/jan-22-yehliu/"].image-3 {
+  max-height: 48vh;
+}
+.artwork-image[src*="/jan-22-yehliu/"].image-4 {
+  max-height: 48vh;
+}
+.artwork-image[src*="/jan-22-yehliu/"].image-5 {
+  max-height: 18vh;
+}
+
+/* 11월 15일– 낙엽 : 사진별 크기 */
+.artwork-image[src*="/nov-15-fallen-leaf/"].image-1 {
+  max-height: 57vh;
+}
+.artwork-image[src*="/nov-15-fallen-leaf/"].image-2 {
+  max-height: 50vh;
+}
+.artwork-image[src*="/nov-15-fallen-leaf/"].image-3 {
+  max-height: 50vh;
+}
+.artwork-image[src*="/nov-15-fallen-leaf/"].image-4 {
+  max-height: 17vh;
+}
+
+/* 사라진 뒤에 남은 것 : 사진별 크기 */
+.artwork-image[src*="/what-remains-after-disappearing/"].image-1 {
+  max-height: 18vh;
+}
+.artwork-image[src*="/what-remains-after-disappearing/"].image-2 {
+  max-height: 18vh;
+}
+.artwork-image[src*="/what-remains-after-disappearing/"].image-3 {
+  max-height: 18vh;
+}
+.artwork-image[src*="/what-remains-after-disappearing/"].image-4 {
+  max-height: 18vh;
+}
+.artwork-image[src*="/what-remains-after-disappearing/"].image-5 {
+  max-height: 18vh;
+}
+
+/* 등과 배 : 사진별 크기 */
+.artwork-image[src*="/back-and-belly/"].image-1 {
+  max-height: 35vh;
+}
+.artwork-image[src*="/back-and-belly/"].image-2 {
+  max-height: 35vh;
+}
+.artwork-image[src*="/back-and-belly/"].image-3 {
+  max-height: 35vh;
+}
+.artwork-image[src*="/back-and-belly/"].image-4 {
+  max-height: 35vh;
+}
+.artwork-image[src*="/back-and-belly/"].image-5 {
+  max-height: 35vh;
+}
+.artwork-image[src*="/back-and-belly/"].image-6 {
+  max-height: 35vh;
+}
+.artwork-image[src*="/back-and-belly/"].image-7 {
+  max-height: 35vh;
+}
+
 .cosmic-grid img {
   display: block;
   width: 100%;
@@ -352,10 +443,22 @@ body:not(.video) .artwork-image[src*="/angle-brackets/"] {
 }
 
 .text-section h2 {
-  font-size: 23px;
+  font-size: 20px;
   font-style: italic;
   font-weight: 400;
   margin: 0 0 30px;
+}
+.text-section h2 {
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 400;
+  margin: 0 0 30px;
+  color: #39465C;
+}
+body:not(.video) .artist-statement h2 {
+  font-size: 23px;
+  position: relative;
+  top: -4px;
 }
 
 .text-section h3 {
@@ -374,6 +477,12 @@ body:not(.video) .artwork-image[src*="/angle-brackets/"] {
 
 .contact-heading {
   margin-top: 70px !important;
+}
+
+/* ART 페이지 - 본문 시작 높이 조정 */
+body:not(.video) .text-section {
+  position: relative;
+  top: -5px;
 }
 
 /* Contact 링크 */
@@ -443,8 +552,8 @@ body.video .image-placeholder {
 /* 중간 화면 */
 @media (max-width: 1100px) {
   .sidebar {
-    width: 270px;
-    flex-basis: 270px;
+    width: 250px;
+    flex-basis: 250px;
     padding-left: 25px;
   }
 
@@ -457,8 +566,8 @@ body.video .image-placeholder {
   }
 
   .layout.works-mode .work-list {
-    width: 290px;
-    flex-basis: 290px;
+    width: 250px;
+    flex-basis: 250px;
     padding-left: 25px;
   }
 
@@ -497,8 +606,8 @@ body.video .image-placeholder {
   }
 
   .layout.works-mode .work-list {
-    width: 190px;
-    flex-basis: 190px;
+    width: 175px;
+    flex-basis: 175px;
     padding-left: 15px;
   }
 
@@ -613,6 +722,18 @@ body:not(.video) .contact-heading ~ p {
   object-fit: contain;
 }
 
+/* 작품 목록 + 작품 이미지 영역 스크롤바 숨기기 */
+.work-list,
+.work-content {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+}
+
+.work-list::-webkit-scrollbar,
+.work-content::-webkit-scrollbar {
+  display: none; /* Safari, Chrome */
+}
+
 /* 첫 번째 괄호 - 호버 및 선택 시 굵기 */
 body:not(.video) .work-item.first-bracket:hover,
 body:not(.video) .work-item.first-bracket.active {
@@ -630,9 +751,25 @@ body:not(.video) .work-item.curly-bracket {
 }
 
 .artwork-figure:has(.artwork-image[src*="/nov-5-back-of-hand/"]) {
-  margin-bottom: 35px;
+  margin-bottom: 40px;
 }
 /* 손등 1번과 2번 이미지 사이 간격 */
 .artwork-figure:has(.artwork-image[src*="/nov-5-back-of-hand/01.jpeg"]) {
   margin-bottom: 60px;
 }
+
+/* 사라진 뒤에 남은 것 : 이미지 사이 간격 */
+.artwork-figure:has(
+  .artwork-image[src*="/what-remains-after-disappearing/"]
+) {
+  margin-bottom: 80px;
+}
+
+/* 등과 배 : 사진 사이 간격 */
+.artwork-figure:has(
+  .artwork-image[src*="/back-and-belly/"]
+) {
+  margin-bottom: 40px;
+}
+
+
