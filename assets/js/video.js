@@ -4,8 +4,8 @@ const projects = [
     category: "Art Film",
     works: [
       {
-        id: "rem",
-        title: "REM (Rapid Eye Movement)_꿈을 빌려 온 것들 (2026)",
+        id: "ibon",
+        title: "이본 | Ibon (2026)",
         media: []
       }
     ]
@@ -53,7 +53,7 @@ const projects = [
     works: [
       {
         id: "stardust",
-        title: "별의 탄생과 죽음의 순환 - Stardust Cycle (2025)",
+        title: "별의 탄생과 죽음의 순환 | Stardust Cycle (2025)",
         media: [
           {
             type: "youtube",
@@ -376,7 +376,7 @@ if (id === "stardust") {
     videoFigure.insertAdjacentHTML("beforeend", `
       <figcaption class="video-project-caption">
         <div class="video-project-title">
-          별의 탄생과 죽음의 순환 — Stardust Cycle (2025)
+          별의 탄생과 죽음의 순환 | Stardust Cycle (2025)
         </div>
         <div>AI Experimental Art Film · Academic Project</div>
         <div>1430 × 1080 · 4:3 · 24 fps · 01:10</div>
