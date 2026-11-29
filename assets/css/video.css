@@ -615,3 +615,60 @@ body.video .ink-facade-section .ink-facade-description {
   width: 100%;
   margin: 35px auto 30px;
 }
+
+/* =================================
+   YOUTUBE - 커스텀 재생 화면
+================================= */
+
+body.video .video-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+body.video .video-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 중앙 재생 버튼 */
+body.video .video-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.2);
+  transition: background 0.2s ease;
+}
+
+/* 흰색 재생 삼각형 */
+body.video .video-play-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 53%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-left: 11px solid #fff;
+}
+
+body.video .video-preview:hover .video-play-icon {
+  background: rgba(0, 0, 0, 0.65);
+}
+

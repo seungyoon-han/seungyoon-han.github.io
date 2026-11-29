@@ -238,7 +238,7 @@ function selectWork(id) {
     <figure class="artwork-figure">
       <iframe
         class="artwork-video"
-        src="https://www.youtube-nocookie.com/embed/${escapeHTML(item.id)}?controls=0&rel=0&playsinline=1"
+        data-src="https://www.youtube-nocookie.com/embed/${escapeHTML(item.id)}?autoplay=1&controls=1&rel=0&playsinline=1"
         title="${escapeHTML(work.title)}"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowfullscreen
@@ -520,7 +520,7 @@ if (id === "ink") {
       <figure class="artwork-figure">
         <iframe
           class="artwork-video"
-          src="https://www.youtube-nocookie.com/embed/ob-ORn67Blc?controls=0&rel=0&playsinline=1"
+          data-src="https://www.youtube-nocookie.com/embed/ob-ORn67Blc?autoplay=1&controls=1&rel=0&playsinline=1"
           title="Media Façade Application — Gwanghwamun"
           loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -570,6 +570,38 @@ if (id === "ink") {
   `);
 }
 
+  /* 유튜브 재생 전 커스텀 썸네일 */
+  workContent.querySelectorAll("iframe.artwork-video[data-src]").forEach(iframe => {
+    const videoURL = iframe.dataset.src;
+    const videoID = videoURL.split("/embed/")[1].split("?")[0];
+
+    const preview = document.createElement("button");
+    preview.type = "button";
+    preview.className = "artwork-video video-preview";
+    preview.setAttribute("aria-label", "Play video");
+
+    preview.innerHTML = `
+      <img
+        src="https://i.ytimg.com/vi/${videoID}/maxresdefault.jpg"
+        alt=""
+      >
+      <span class="video-play-icon"></span>
+    `;
+
+    const thumbnail = preview.querySelector("img");
+
+    thumbnail.onerror = () => {
+      thumbnail.onerror = null;
+      thumbnail.src = `https://i.ytimg.com/vi/${videoID}/hqdefault.jpg`;
+    };
+
+    preview.addEventListener("click", () => {
+      iframe.src = videoURL;
+      preview.replaceWith(iframe);
+    }, { once: true });
+
+    iframe.replaceWith(preview);
+  });
   workContent.scrollTop = 0;
 }
 
