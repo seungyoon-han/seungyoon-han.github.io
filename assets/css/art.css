@@ -773,3 +773,218 @@ body:not(.video) .work-item.curly-bracket {
 }
 
 
+/* =================================
+   MOBILE - 공통 화면 전환
+================================= */
+
+.mobile-back {
+  display: none;
+}
+
+@media (max-width: 768px) {
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .layout {
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* 모든 영역을 독립적인 전체 화면으로 설정 */
+  .layout > .sidebar,
+  .layout > .work-list,
+  .layout > .work-content {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    border: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    transition: none;
+  }
+
+  /* 초기 화면 */
+  .layout > .sidebar {
+    display: flex;
+    padding: 48px 28px 30px;
+  }
+
+  .layout > .work-list,
+  .layout > .work-content {
+    display: none !important;
+  }
+
+  /* 이름 */
+  body.art .sidebar h1,
+  body.video .sidebar h1 {
+    font-size: 26px;
+    letter-spacing: 2px;
+    margin-bottom: 55px;
+  }
+
+  /* 메인 메뉴 */
+  body.art .menu,
+  body.video .menu {
+    gap: 16px;
+  }
+
+  body.art .menu button,
+  body.video .menu button {
+    font-size: 21px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+
+  /* 홈으로 돌아가는 돌 */
+  .home-stone {
+    width: 48px;
+    height: 58px;
+  }
+
+  /* 작품 목차 화면 */
+  .layout.works-mode > .sidebar {
+    display: none;
+  }
+
+  .layout.works-mode > .work-list {
+    display: block !important;
+    width: 100%;
+    padding: 90px 28px 40px;
+    border: 0;
+  }
+
+  body.art .work-list-inner,
+  body.video .work-list-inner {
+    padding-top: 0;
+  }
+
+  .work-group {
+    margin-bottom: 38px;
+  }
+
+  body.art .work-item,
+  body.video .work-item {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  /* 작품 감상 화면 */
+  .layout.works-mode.mobile-detail > .work-list {
+    display: none !important;
+  }
+
+  .layout.works-mode.mobile-detail > .work-content {
+    display: block !important;
+    padding: 85px 16px 50px;
+  }
+
+  /* Artist statement / About 화면 */
+  .layout.info-mode > .sidebar {
+    display: none;
+  }
+
+  .layout.info-mode > .work-content {
+    display: block !important;
+    padding: 90px 28px 50px;
+  }
+
+  /* 뒤로가기 버튼 */
+  .layout.works-mode > .mobile-back,
+  .layout.info-mode > .mobile-back {
+    position: absolute;
+    top: 22px;
+    left: 16px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: #fff;
+    color: #111;
+    cursor: pointer;
+  }
+
+  /* 작품 이미지 */
+  .artwork-image {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .artwork-caption {
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+
+  /* 회화 작가노트 */
+  body.art .artist-statement .statement-body {
+    padding-left: 0;
+    padding-right: 0;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  body.art .artist-statement .statement-body p {
+    text-indent: 2em;
+  }
+
+  .text-section {
+    font-size: 14px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+  }
+
+  /* 기존 강제 줄바꿈 해제 */
+  .statement-body br {
+    display: none;
+  }
+}
+
+/* HOME - 모든 화면에서 회전하는 돌 유지 */
+
+.layout {
+  position: relative;
+}
+
+.layout > .home-stone {
+  position: absolute;
+  left: 60px;
+  bottom: 24px;
+  z-index: 101;
+}
+
+/* 중간 화면 */
+@media (max-width: 1100px) {
+  .layout > .home-stone {
+    left: 25px;
+  }
+}
+
+/* 모바일 화면 */
+@media (max-width: 768px) {
+  .layout > .home-stone {
+    left: 28px;
+    bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+    width: 48px;
+    height: 58px;
+  }
+
+  .layout.works-mode > .work-list,
+  .layout.works-mode.mobile-detail > .work-content,
+  .layout.info-mode > .work-content {
+    padding-bottom: 110px;
+  }
+}

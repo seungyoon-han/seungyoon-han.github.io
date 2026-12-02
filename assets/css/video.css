@@ -672,3 +672,79 @@ body.video .video-preview:hover .video-play-icon {
   background: rgba(0, 0, 0, 0.65);
 }
 
+
+/* =================================
+   MOBILE - VIDEO 전용 설정
+================================= */
+
+@media (max-width: 768px) {
+
+  /* 검은색 뒤로가기 버튼 */
+  body.video .layout > .mobile-back {
+    background: #000;
+    color: #fff;
+  }
+
+  /* 작품별 기존 그리드 구조 유지 */
+  body.video .layout.works-mode.mobile-detail
+  > .work-content:has(.artwork-image) {
+    display: grid !important;
+    column-gap: 10px;
+    row-gap: 16px;
+  }
+
+  /* 영상 전체 너비 */
+  body.video .artwork-video {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* 영상 하단 정보 */
+  body.video .video-project-caption {
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  body.video .video-project-title {
+    font-size: 14px;
+  }
+
+  /* 작품 설명 영역 확대 */
+  body.video .layout .work-content
+  .video-project-description {
+    width: 100%;
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 30px auto;
+  }
+
+  /* Artist statement */
+  body.video .video-statement .statement-body {
+    padding-left: 0;
+    padding-right: 0;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  body.video .video-statement h2 {
+    margin-bottom: 40px;
+  }
+
+  /* 기존 강제 줄바꿈 해제 */
+  body.video .video-project-description br {
+    display: none;
+  }
+
+  /* Stardust 내부 이미지 간격 */
+  body.video .stardust-group-01,
+  body.video .stardust-group-02 {
+    column-gap: 10px;
+    row-gap: 16px;
+  }
+
+  /* 재생 버튼 크기 */
+  body.video .video-play-icon {
+    width: 40px;
+    height: 40px;
+  }
+}

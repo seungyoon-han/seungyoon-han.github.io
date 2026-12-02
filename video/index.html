@@ -11,23 +11,33 @@
 <body class="video">
   <div class="layout" id="layout">
 
+    <button type="button" class="mobile-back" id="mobile-back" aria-label="Go back">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M19 12H5M5 12L11 6M5 12L11 18"
+          stroke="currentColor"
+          stroke-width="1.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+      </svg>
+    </button>
+
     <aside class="sidebar">
       <h1 id="reset-page">Han Seungyoon</h1>
 
       <nav class="menu">
         <button type="button" data-section="works">video works</button>
-        <button type="button" data-section="statement">art description</button>
+        <button type="button" data-section="statement">artist statement</button>
         <button type="button" data-section="about">about</button>
       </nav>
+    </aside>
 
-        <a class="home-stone" href="../index.html" aria-label="Home">
-        <img
+    <a class="home-stone" href="../index.html" aria-label="Home">
+      <img
         class="sidebar-stone"
         src="../assets/images/back-and-belly/back-and-belly_01.png"
         alt="Home"
-        >
-      </a>
-    </aside>
+      >
+    </a>
 
     <main class="work-list" id="work-list"></main>
 

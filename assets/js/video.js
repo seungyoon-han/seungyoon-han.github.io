@@ -71,7 +71,7 @@ const projects = [
 
 const statementHTML = `
   <div class="text-section video-statement">
-    <h2>art description</h2>
+    <h2>artist statement</h2>
 
     <div class="statement-body">
       <div lang="ko">
@@ -672,4 +672,58 @@ setInterval(() => {
   sidebarStone.src = stoneFolder + stoneFrames[stoneFrameIndex];
 }, 500);
 
+
+// =================================
+// MOBILE - 화면 전환 및 뒤로가기
+// =================================
+
+const mobileBack = document.getElementById("mobile-back");
+
+// 메인 메뉴 선택
+menuButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    layout.classList.remove("mobile-detail");
+    workList.scrollTop = 0;
+  });
+});
+
+// 작품 선택 시 감상 화면으로 이동
+workList.addEventListener("click", event => {
+  const button = event.target.closest("[data-work]");
+
+  if (!button) return;
+
+  layout.classList.add("mobile-detail");
+  workContent.scrollTop = 0;
+});
+
+// 뒤로가기
+mobileBack.addEventListener("click", () => {
+
+  // 작품 감상 → 작품 목차
+  if (
+    layout.classList.contains("works-mode") &&
+    layout.classList.contains("mobile-detail")
+  ) {
+    layout.classList.remove("mobile-detail");
+
+    workContent.innerHTML = "";
+    workContent.scrollTop = 0;
+
+    workList.querySelectorAll(".work-item").forEach(button => {
+      button.classList.remove("active");
+    });
+
+    return;
+  }
+
+  // 작품 목차 / Artist statement / About → 메인 메뉴
+  layout.classList.remove("mobile-detail");
+  resetPage();
+});
+
+// 이름 클릭 시 모바일 상태도 초기화
+document.getElementById("reset-page").addEventListener("click", () => {
+  layout.classList.remove("mobile-detail");
+});
 
