@@ -197,10 +197,37 @@ const captions = {
   ]
 };
 
+// 회화 작품별 클로즈업 사진 개수
+const detailImageCounts = {
+  "슬픈 눈을 보기까지 걸리는 시간": 4,
+  "새소리": 2,
+  "우주에서 지표로 떨어진 암석": 1,
+  "여행자": 1,
+  "천천히 무너지는 중": 1,
+  "금붕어 X마리가 연못에 생긴 날": 1,
+  "네잎클로버 찾기": 1,
+  "독버섯이 지면 초록 기둥만 남는다": 1,
+  "태양에 닿을 때까지": 1,
+  "사가토리이모토코자카초": 1,
+  "다자이후시사이후": 1,
+  "사가니손인몬젠초진초": 1,
+  "이륜차 커튼 뒤엔 풀이 사라진 흙더미": 2
+};
+
     return {
       id: `${groupIndex}-${index}`,
       title,
-      images: folder
+      images: folder && detailImageCounts[workName]
+  ? Array.from(
+      { length: detailImageCounts[workName] + 1 },
+      (_, i) => ({
+        src: `../assets/images/art/${folder}/${String(i + 1).padStart(2, "0")}.jpeg`,
+        caption: i === 0
+          ? (captions[workName] || []).join("\n")
+          : ""
+      })
+    )
+  : folder
   ? (["우주먼지와 아기별", "죽은나무", "11월 5일– 손등", "5월 17일– 분수", "1월 22일– 예류", "11월 15일– 낙엽", "사라진 뒤에 남은 것", "등과 배"].includes(workName)
       ? Array.from(
           {
@@ -443,6 +470,60 @@ workContent.innerHTML = images.map((image, i) => `
       <p>작품 이미지를 추가할 예정입니다.</p>
     </div>
   `;
+}
+
+// 슬픈 눈을 보기까지 걸리는 시간 - 연속 가로 스크롤
+if (work.title === "슬픈 눈을 보기까지 걸리는 시간 (2026)") {
+
+  const figures = workContent.querySelectorAll(".artwork-figure");
+
+  if (figures.length >= 5) {
+
+    const panorama = document.createElement("div");
+    panorama.className = "sad-eyes-panorama";
+    panorama.tabIndex = 0;
+    panorama.setAttribute("aria-label", "Scroll horizontally to explore artwork details");
+
+    // 02, 03, 04번 이미지를 하나의 영역으로 연결
+    figures[1].before(panorama);
+
+    [1, 2, 3].forEach(index => {
+      panorama.appendChild(figures[index]);
+    });
+
+    // 마우스 드래그
+    let isDragging = false;
+    let startX = 0;
+    let startScroll = 0;
+
+    panorama.addEventListener("pointerdown", event => {
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+
+      isDragging = true;
+      startX = event.clientX;
+      startScroll = panorama.scrollLeft;
+
+      panorama.classList.add("dragging");
+      panorama.setPointerCapture(event.pointerId);
+      event.preventDefault();
+    });
+
+    panorama.addEventListener("pointermove", event => {
+      if (!isDragging) return;
+
+      panorama.scrollLeft =
+        startScroll - (event.clientX - startX);
+    });
+
+    function stopDragging() {
+      isDragging = false;
+      panorama.classList.remove("dragging");
+    }
+
+    panorama.addEventListener("pointerup", stopDragging);
+    panorama.addEventListener("pointercancel", stopDragging);
+    panorama.addEventListener("lostpointercapture", stopDragging);
+  }
 }
 
 workContent.scrollTop = 0;

@@ -5,7 +5,7 @@ const projects = [
     works: [
       {
         id: "ibon",
-        title: "이본 | Ibon (2026)",
+        title: "이본(異本) | Another Version (2026)",
         media: []
       }
     ]

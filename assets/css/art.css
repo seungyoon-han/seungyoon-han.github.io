@@ -216,26 +216,6 @@ button {
 
 /* 작품별 이미지 크기 */
 
-/* 금붕어 X마리가 연못에 생긴 날 */
-body:not(.video) .artwork-image[src*="/the-day-x-goldfish-appeared-in-the-pond/"] {
-  max-height: 95vh;
-}
-/* 우주에서 지표로 떨어진 암석 이미지 크기 */
-body:not(.video) .artwork-image[src*="/rock-fallen-from-space/"] {
-  max-height: 84vh;
-}
-/* 여행자 이미지 크기 */
-body:not(.video) .artwork-image[src*="/traveler/"] {
-  max-height: 65vh;
-}
-/* 태양에 닿을 때까지 이미지 크기 */
-body:not(.video) .artwork-image[src*="/until-reaching-the-sun/"] {
-  max-height: 72vh;
-}
-/* 사가토리이모토코자카초 */
-body:not(.video) .artwork-image[src*="/saga-toriimoto-kozaka-cho/"] {
-  max-height: 79vh;
-}
 /* 우주먼지와 아기별 - 4열 × 2행 */
 .cosmic-grid {
   display: grid;
@@ -243,10 +223,6 @@ body:not(.video) .artwork-image[src*="/saga-toriimoto-kozaka-cho/"] {
   gap: 15px;
   width: 95%;
   margin: 0 auto;
-}
-/* 새소리 */
-body:not(.video) .artwork-image[src*="/birdsong/"] {
-  max-height: 60vh;
 }
 /* 물과 바람이 부는 */
 body:not(.video) .artwork-image[src*="/where-water-and-wind-blow/"] {
@@ -442,12 +418,6 @@ body:not(.video) .artwork-image[src*="/angle-brackets/"] {
   line-height: 1.9;
 }
 
-.text-section h2 {
-  font-size: 20px;
-  font-style: italic;
-  font-weight: 400;
-  margin: 0 0 30px;
-}
 .text-section h2 {
   font-size: 20px;
   font-style: italic;
@@ -987,4 +957,360 @@ body:not(.video) .work-item.curly-bracket {
   .layout.info-mode > .work-content {
     padding-bottom: 110px;
   }
+}
+
+/* =========================================
+   회화 작품별 이미지 크기 및 간격
+========================================= */
+
+/* 슬픈 눈을 보기까지 걸리는 시간 */
+body.art .artwork-figure:has(
+  .artwork-image[src*="/the-time-it-takes-to-see-sad-eyes/"]
+) {
+  --main-height: 85vh;
+  --detail-width: 100%;
+  --caption-gap: 190px;
+  --bottom-gap: 100px;
+}
+
+/* 새소리 */
+body.art .artwork-figure:has(
+  .artwork-image[src*="/birdsong/"]
+) {
+  --main-height: 60vh;
+  --detail-width: 95%;
+  --detail-width-3: 85%;
+  --caption-gap: 150px;
+  --detail-gap: 140px;
+  --bottom-gap: 110px;
+}
+
+/* 우주에서 지표로 떨어진 암석 */
+body.art .artwork-figure:has(
+  .artwork-image[src*="/rock-fallen-from-space/"]
+) {
+  --main-height: 84vh;
+  --detail-width: 75%;
+  --caption-gap: 150px;
+  --bottom-gap: 60px;
+}
+
+/* 여행자 */
+body.art .artwork-figure:has(
+  .artwork-image[src*="/traveler/"]
+) {
+  --main-height: 65vh;
+  --detail-width: 65%;
+  --caption-gap: 125px;
+  --bottom-gap: 60px;
+}
+
+/* 천천히 무너지는 중 */
+body.art .artwork-figure:has(
+  .artwork-image[src*="/slowly-collapsing/"]
+) {
+  --main-height: 85vh;
+  --detail-width: 90%;
+  --caption-gap: 150px;
+  --bottom-gap: 60px;
+}
+
+/* 금붕어 X마리가 연못에 생긴 날 */
+body.art .artwork-figure:has(
+  .artwork-image[src*="/the-day-x-goldfish-appeared-in-the-pond/"]
+) {
+  --main-height: 95vh;
+  --detail-width: 80%;
+  --caption-gap: 150px;
+  --bottom-gap: 60px;
+}
+
+/* 네잎클로버 찾기 */
+body.art .artwork-figure:has(
+  .artwork-image[src*="/finding-a-four-leaf-clover/"]
+) {
+  --main-height: 85vh;
+  --detail-width: 90%;
+  --caption-gap: 150px;
+  --bottom-gap: 60px;
+}
+
+/* 독버섯이 지면 초록 기둥만 남는다 */
+body.art .artwork-figure:has(
+  .artwork-image[src*="/when-poisonous-mushrooms-fall-only-green-stems-remain/"]
+) {
+  --main-height: 85vh;
+  --detail-width: 90%;
+  --caption-gap: 150px;
+  --bottom-gap: 60px;
+}
+
+/* 태양에 닿을 때까지 */
+body.art .artwork-figure:has(
+  .artwork-image[src*="/until-reaching-the-sun/"]
+) {
+  --main-height: 72vh;
+  --detail-width: 90%;
+  --caption-gap: 150px;
+  --bottom-gap: 60px;
+}
+
+/* 사가토리이모토코자카초 */
+body.art .artwork-figure:has(
+  .artwork-image[src*="/saga-toriimoto-kozaka-cho/"]
+) {
+  --main-height: 79vh;
+  --detail-width: 80%;
+  --caption-gap: 150px;
+  --bottom-gap: 60px;
+}
+
+/* 다자이후시사이후 */
+body.art .artwork-figure:has(
+  .artwork-image[src*="/dazaifu-shi-saifu/"]
+) {
+  --main-height: 85vh;
+  --detail-width: 80%;
+  --caption-gap: 150px;
+  --bottom-gap: 60px;
+}
+
+/* 사가니손인몬젠초진초 */
+body.art .artwork-figure:has(
+  .artwork-image[src*="/saga-nisonin-monzen-chincho/"]
+) {
+  --main-height: 85vh;
+  --detail-width: 80%;
+  --caption-gap: 150px;
+  --bottom-gap: 60px;
+}
+
+/* 이륜차 커튼 뒤엔 풀이 사라진 흙더미 */
+body.art .artwork-figure:has(
+  .artwork-image[src*="/a-mound-of-dirt/"]
+) {
+  --main-height: 85vh;
+  --detail-width: 70%;
+  --detail-width-3: 70%;
+  --caption-gap: 150px;
+  --detail-gap: 100px;
+  --bottom-gap: 60px;
+}
+
+
+/* =========================================
+   클로즈업이 추가된 작품 공통 설정
+========================================= */
+
+body.art .artwork-figure:has(
+  .artwork-image:is(
+    [src*="/the-time-it-takes-to-see-sad-eyes/"],
+    [src*="/birdsong/"],
+    [src*="/rock-fallen-from-space/"],
+    [src*="/traveler/"],
+    [src*="/slowly-collapsing/"],
+    [src*="/the-day-x-goldfish-appeared-in-the-pond/"],
+    [src*="/finding-a-four-leaf-clover/"],
+    [src*="/when-poisonous-mushrooms-fall-only-green-stems-remain/"],
+    [src*="/until-reaching-the-sun/"],
+    [src*="/saga-toriimoto-kozaka-cho/"],
+    [src*="/dazaifu-shi-saifu/"],
+    [src*="/saga-nisonin-monzen-chincho/"],
+    [src*="/a-mound-of-dirt/"]
+  )
+) {
+  margin-bottom: var(--bottom-gap, 60px);
+}
+
+/* 01 - 전체 작품 이미지 */
+body.art .artwork-image:is(
+  [src*="/the-time-it-takes-to-see-sad-eyes/"],
+  [src*="/birdsong/"],
+  [src*="/rock-fallen-from-space/"],
+  [src*="/traveler/"],
+  [src*="/slowly-collapsing/"],
+  [src*="/the-day-x-goldfish-appeared-in-the-pond/"],
+  [src*="/finding-a-four-leaf-clover/"],
+  [src*="/when-poisonous-mushrooms-fall-only-green-stems-remain/"],
+  [src*="/until-reaching-the-sun/"],
+  [src*="/saga-toriimoto-kozaka-cho/"],
+  [src*="/dazaifu-shi-saifu/"],
+  [src*="/saga-nisonin-monzen-chincho/"],
+  [src*="/a-mound-of-dirt/"]
+).image-1 {
+  max-height: var(--main-height, 85vh);
+  max-width: 100%;
+}
+
+/* 02번 이후 - 클로즈업 이미지 */
+body.art .artwork-image:is(
+  [src*="/the-time-it-takes-to-see-sad-eyes/"],
+  [src*="/birdsong/"],
+  [src*="/rock-fallen-from-space/"],
+  [src*="/traveler/"],
+  [src*="/slowly-collapsing/"],
+  [src*="/the-day-x-goldfish-appeared-in-the-pond/"],
+  [src*="/finding-a-four-leaf-clover/"],
+  [src*="/when-poisonous-mushrooms-fall-only-green-stems-remain/"],
+  [src*="/until-reaching-the-sun/"],
+  [src*="/saga-toriimoto-kozaka-cho/"],
+  [src*="/dazaifu-shi-saifu/"],
+  [src*="/saga-nisonin-monzen-chincho/"],
+  [src*="/a-mound-of-dirt/"]
+):not(.image-1) {
+  max-height: none;
+  max-width: var(--detail-width, 100%);
+  height: auto;
+}
+
+/* 03번 이미지 개별 크기 */
+body.art .artwork-image:is(
+  [src*="/birdsong/"],
+  [src*="/a-mound-of-dirt/"]
+).image-3 {
+  max-width: var(--detail-width-3, 100%);
+}
+
+/* 전체 작품 캡션 → 클로즈업 간격 */
+body.art .artwork-figure:has(
+  .artwork-image:is(
+    [src*="/the-time-it-takes-to-see-sad-eyes/"],
+    [src*="/birdsong/"],
+    [src*="/rock-fallen-from-space/"],
+    [src*="/traveler/"],
+    [src*="/slowly-collapsing/"],
+    [src*="/the-day-x-goldfish-appeared-in-the-pond/"],
+    [src*="/finding-a-four-leaf-clover/"],
+    [src*="/when-poisonous-mushrooms-fall-only-green-stems-remain/"],
+    [src*="/until-reaching-the-sun/"],
+    [src*="/saga-toriimoto-kozaka-cho/"],
+    [src*="/dazaifu-shi-saifu/"],
+    [src*="/saga-nisonin-monzen-chincho/"],
+    [src*="/a-mound-of-dirt/"]
+  ).image-1
+) {
+  margin-bottom: var(--caption-gap, 150px);
+}
+
+/* 02번 → 03번 이미지 사이 간격 */
+body.art .artwork-figure:has(
+  .artwork-image:is(
+    [src*="/birdsong/"],
+    [src*="/a-mound-of-dirt/"]
+  ).image-2
+) {
+  margin-bottom: var(--detail-gap, 100px);
+}
+
+
+/* =========================================
+   슬픈 눈 - 연속 가로 스크롤
+========================================= */
+
+body.art .sad-eyes-panorama {
+  display: flex;
+  align-items: center;
+  gap: 0;
+
+  width: 80%;
+  margin: 0 auto 120px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scroll-snap-type: none;
+  overscroll-behavior-x: contain;
+
+  cursor: grab;
+
+  user-select: none;
+  -webkit-user-select: none;
+
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* 가로 스크롤 내부 이미지 배치 */
+body.art .sad-eyes-panorama .artwork-figure {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+}
+
+/* 가로 스크롤 내부 이미지 크기 */
+body.art .sad-eyes-panorama .artwork-image {
+  display: block;
+
+  height: 100vh;
+  width: auto;
+
+  max-height: none;
+  max-width: none;
+
+  margin: 0;
+  object-fit: contain;
+
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* 드래그 중 마우스 모양 */
+body.art .sad-eyes-panorama.dragging {
+  cursor: grabbing;
+}
+
+/* 스크롤바 숨기기 */
+body.art .sad-eyes-panorama::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* =========================================
+   MOBILE - 클로즈업 이미지 크기
+========================================= */
+
+@media (max-width: 768px) {
+
+  /* 추가된 클로즈업 이미지 너비 100% */
+  body.art .artwork-image:is(
+    [src*="/birdsong/"],
+    [src*="/rock-fallen-from-space/"],
+    [src*="/traveler/"],
+    [src*="/slowly-collapsing/"],
+    [src*="/the-day-x-goldfish-appeared-in-the-pond/"],
+    [src*="/finding-a-four-leaf-clover/"],
+    [src*="/when-poisonous-mushrooms-fall-only-green-stems-remain/"],
+    [src*="/until-reaching-the-sun/"],
+    [src*="/saga-toriimoto-kozaka-cho/"],
+    [src*="/dazaifu-shi-saifu/"],
+    [src*="/saga-nisonin-monzen-chincho/"],
+    [src*="/a-mound-of-dirt/"]
+  ):not(.image-1) {
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    height: auto;
+  }
+
+  /* 슬픈 눈 - 가로 스크롤 영역 */
+  body.art .sad-eyes-panorama {
+    width: 80%;
+  }
+
+  /* 슬픈 눈 - 가로 스크롤 내부 이미지 */
+  body.art .sad-eyes-panorama .artwork-image {
+    height: 45dvh !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+  }
+
+  /* 슬픈 눈 - 마지막 05번 이미지 */
+  body.art .artwork-image[src*="/the-time-it-takes-to-see-sad-eyes/"].image-5 {
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    height: auto;
+  }
+
 }
