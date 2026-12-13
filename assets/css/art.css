@@ -1241,11 +1241,11 @@ body.art .sad-eyes-panorama .artwork-figure {
 body.art .sad-eyes-panorama .artwork-image {
   display: block;
 
-  height: 100vh;
-  width: auto;
+  height: 100vh !important;
+  width: auto !important;
 
-  max-height: none;
-  max-width: none;
+  max-height: none !important;
+  max-width: none !important;
 
   margin: 0;
   object-fit: contain;
