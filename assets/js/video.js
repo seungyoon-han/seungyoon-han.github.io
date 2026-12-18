@@ -6,7 +6,16 @@ const projects = [
       {
         id: "ibon",
         title: "이본(異本) | Another Version (2026)",
-        media: []
+                media: [
+          {
+            type: "youtube",
+            id: "Ij_spjZ3cAg"
+          },
+          ...Array.from({ length: 24 }, (_, i) => ({
+            type: "image",
+            src: `../assets/video/ibon/${String(i + 1).padStart(2, "0")}.jpeg`
+          }))
+        ]
       }
     ]
   },
@@ -112,13 +121,13 @@ const aboutHTML = `
     <div class="cv-block">
       <p>한승윤 (b.2003)</p>
       <p>학력</p>
-      <p>홍익대학교 미술대학 동양화과 - 2027</p>
+            <p>2027 Oriental Painting, Hongik University, Seoul, Korea</p>
     </div>
 
     <div class="cv-block">
       <p>Han Seungyoon (b.2003)</p>
       <p>education</p>
-      <p>Oriental Painting, Hongik University, Seoul, Korea - 2027</p>
+            <p>2027 Oriental Painting, Hongik University, Seoul, Korea</p>
     </div>
 
     <h2 class="contact-heading">Contact</h2>
@@ -292,6 +301,117 @@ function selectWork(id) {
       </div>
     `;
   }
+
+/* =================================
+   IBON - 이미지 배치
+================================= */
+
+if (id === "ibon") {
+  const figures = [...workContent.querySelectorAll(
+    '.artwork-figure:has(.artwork-image[src*="/ibon/"])'
+  )];
+
+  if (figures.length) {
+    const gallery = document.createElement("div");
+    gallery.className = "ibon-gallery";
+
+    figures[0].before(gallery);
+
+    figures.forEach((figure, index) => {
+      const number = index + 1;
+
+      figure.classList.add("ibon-image");
+      figure.classList.add(`ibon-image-${number}`);
+
+      if (number === 1 || number === 8 || number === 17 || number === 24) {
+        figure.classList.add("ibon-full");
+      }
+
+      gallery.appendChild(figure);
+    });
+  }
+}
+
+/* =================================
+   IBON - 영상 캡션
+================================= */
+
+if (id === "ibon") {
+  const videoFigure = workContent.querySelector(
+    ".artwork-figure:has(.artwork-video)"
+  );
+
+  if (videoFigure) {
+    videoFigure.insertAdjacentHTML("beforeend", `
+      <figcaption class="video-project-caption">
+        <div class="video-project-title">
+          이본(異本) | Another Version (2026)
+        </div>
+
+        <div>AI Concept Film · Art Film · Academic Project</div>
+        <div>1440 × 1080 · 4:3 · 24 fps · 02:16</div>
+
+        <div class="video-project-tools">
+          <div>Image Generation — Midjourney, ChatGPT, Seedream</div>
+          <div>Video Generation — Midjourney, Higgsfield</div>
+          <div>Video & Sound Editing — Adobe Premiere Pro</div>
+        </div>
+
+        <div class="ibon-music-credits">
+          <div class="ibon-credit-title">Music Credits</div>
+
+          <div>비밀의 정원 · 박다울 (Park Daul)</div>
+
+          <div class="ibon-music-notice">
+            Music used with permission for non-commercial purposes.
+          </div>
+        </div>
+      </figcaption>
+    `);
+  }
+}
+
+/* =================================
+   IBON - 작품 설명
+================================= */
+
+if (id === "ibon") {
+  workContent.insertAdjacentHTML("beforeend", `
+    <section class="video-project-description">
+
+      <h3>Project Description</h3>
+
+      <div lang="ko">
+        <p>
+          이본(異本)은 동일한 원본에서 비롯되었으나 서로 다른 형태로 전해지는 판본을 의미한다.
+        </p>
+
+        <p>
+          외할머니의 예물함에 대한 개인적인 기억에서 출발하여, 세대를 거쳐 이어지는 한국적 정서와 기억을 영상으로 재해석한 작업이다.
+        </p>
+
+        <p>
+          기억 속 전통 오브제들을 비현실적인 크기와 공간, 몽환적인 이미지의 흐름으로 재구성하였다. <br>할머니의 시간에서 나의 시간으로 이어지는 기억이 동시대의 기술과 시각 언어를 통해 또 하나의 이본으로 존재할 수 있음을 이야기한다.
+        </p>
+      </div>
+
+      <div lang="en">
+        <p>
+          The Korean term ibon (異本) refers to a variant of the same text that differs in form or content from other versions.
+        </p>
+
+        <p>
+          Originating from a personal memory of my grandmother’s wedding chest, this film reinterprets Korean cultural sensibilities and memories passed down through generations.
+        </p>
+
+        <p>
+          Traditional objects drawn from memory are reimagined through surreal scales, spaces, and dreamlike imagery. <br>The film explores how memories carried from my grandmother’s time into my own can take on another form through contemporary technology and visual language.
+        </p>
+      </div>
+
+    </section>
+  `);
+}
 
   if (id === "granhand") {
     const videoFigure = workContent

@@ -143,33 +143,47 @@ body.video .video-statement .statement-body [lang="en"] {
 }
 
 /* =================================
-   ABOUT - CV 간격
+   VIDEO - CV 타이포그래피 및 간격
 ================================= */
+
+/* CV 제목과 이름 사이 */
+body.video .text-section:has(.cv-block) > h2:first-child {
+  margin-bottom: 50px;
+}
+
+/* 국문과 영문 CV 사이 */
+body.video .text-section .cv-block {
+  margin: 0 0 60px;
+  line-height: 1.5;
+}
 
 /* 이름과 학력 사이 */
 body.video .cv-block p:first-child {
-  margin-bottom: 48px;
+  font-weight: 300;
+  margin: 0 0 40px;
 }
 
-/* 학력과 학교명 사이 */
+/* 학력 제목 */
 body.video .cv-block p:nth-child(2) {
-  margin-bottom: 12px;
+  font-weight: 600;
+  margin: 0 0 6px;
 }
 
-/* 한국어 CV와 영어 CV 사이 */
-body.video .cv-block {
-  margin-bottom: 80px;
+/* 학력 세부 이력 */
+body.video .cv-block p:last-child {
+  margin-bottom: 0;
 }
 
-/* Contact 제목과 내용 사이 */
-body.video .contact-heading {
-  margin-top: 80px !important;
-  margin-bottom: 36px;
+/* Contact 제목 */
+body.video .text-section .contact-heading {
+  margin-top: 70px !important;
+  margin-bottom: 20px;
 }
 
-/* Contact 연락처 간격 */
-body.video .contact-heading ~ p {
-  margin-bottom: 14px;
+/* Contact 연락처 */
+body.video .text-section .contact-heading ~ p {
+  margin-bottom: 6px;
+  line-height: 1.5;
 }
 
 .sidebar h1 {
@@ -746,5 +760,93 @@ body.video .video-preview:hover .video-play-icon {
   body.video .video-play-icon {
     width: 40px;
     height: 40px;
+  }
+}
+
+/* =========================================
+   IBON - 음악 크레딧
+========================================= */
+
+body.video .ibon-music-credits {
+  margin-top: 20px;
+}
+
+body.video .ibon-credit-title {
+  font-weight: 500;
+  color: #eee;
+  margin-bottom: 5px;
+}
+
+body.video .ibon-music-notice {
+  margin-top: 12px;
+  font-size: 11px;
+  color: #888;
+}
+
+/* =================================
+   IBON - 스틸 이미지 배치
+================================= */
+
+body.video .ibon-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 25px;
+  row-gap: 28px;
+  align-content: start;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* 기본 이미지 여백 */
+body.video .ibon-gallery .artwork-figure {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+/* 기본 이미지 크기 */
+body.video .ibon-gallery .artwork-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+  height: auto;
+  margin: 0;
+}
+
+/* IBON - 단독 이미지 (01, 08, 17, 24) */
+body.video .ibon-gallery .ibon-full {
+  grid-column: 1 / -1;
+  width: 80%;
+  margin: 23px auto 35px;
+}
+
+/* 첫 번째 이미지 상단 여백 */
+body.video .ibon-gallery .ibon-full:first-child {
+  margin-top: 0;
+}
+
+/* 마지막 이미지 하단 여백 */
+body.video .ibon-gallery .ibon-full:last-child {
+  margin-bottom: 0;
+}
+
+/* 빈 캡션 숨기기 */
+body.video .ibon-gallery .artwork-caption {
+  display: none;
+}
+
+/* 작품 설명 너비 및 상단 여백 */
+body.video .work-content:has(.ibon-gallery)
+.video-project-description {
+  width: 100%;
+  margin-top: 25px;
+}
+
+/* 모바일 */
+@media (max-width: 768px) {
+  body.video .ibon-gallery {
+    column-gap: 10px;
+    row-gap: 16px;
   }
 }

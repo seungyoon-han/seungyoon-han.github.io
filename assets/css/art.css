@@ -652,32 +652,51 @@ body:not(.video) .menu button {
   letter-spacing: 0.5px;
 }
 
-/* ART 사이트 - CV 간격 */
+/* ART - CV 타이포그래피 및 간격 */
 
-/* 이름과 학력 사이 */
-body:not(.video) .cv-block p:first-child {
-  margin-bottom: 48px;
+body.art .text-section .cv-block {
+  margin: 0 0 60px;
+  line-height: 1.5;
 }
 
-/* 학력과 학교명 사이 */
-body:not(.video) .cv-block p:nth-child(2) {
-  margin-bottom: 12px;
+/* CV 제목과 이름 사이 간격 */
+body.art .text-section:has(.cv-block) > h2:first-child {
+  margin-bottom: 50px;
 }
 
-/* 한국어 CV와 영어 CV 사이 */
-body:not(.video) .cv-block {
-  margin-bottom: 80px;
+/* 이름 → 학력 */
+body.art .text-section .cv-block p.cv-name {
+  font-weight: 400;
+  margin: 0 0 40px;
 }
 
-/* Contact 제목과 내용 간격 */
-body:not(.video) .contact-heading {
-  margin-top: 80px !important;
-  margin-bottom: 36px;
+/* 학력, 단체전 제목 */
+body.art .text-section .cv-block p.cv-label {
+  font-weight: 700;
+  margin: 0 0 6px;
 }
 
-/* Contact 연락처 간격 */
-body:not(.video) .contact-heading ~ p {
-  margin-bottom: 14px;
+/* 학력, 단체전 세부 이력 */
+body.art .text-section .cv-block p.cv-entry {
+  font-weight: 400;
+  margin: 0 0 30px;
+}
+
+/* 마지막 이력 하단 여백 */
+body.art .text-section .cv-block p.cv-entry:last-child {
+  margin-bottom: 0;
+}
+
+/* Contact 제목 */
+body.art .text-section .contact-heading {
+  margin-top: 70px !important;
+  margin-bottom: 20px;
+}
+
+/* Contact 연락처 */
+body.art .text-section .contact-heading ~ p {
+  margin-bottom: 6px;
+  line-height: 1.5;
 }
 
 .sidebar h1 {
@@ -1314,3 +1333,4 @@ body.art .sad-eyes-panorama::-webkit-scrollbar {
   }
 
 }
+

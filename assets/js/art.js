@@ -285,22 +285,30 @@ const aboutHTML = `
   <div class="text-section">
     <h2>CV</h2>
 
-    <div class="cv-block">
-      <p>한승윤 (b.2003)</p>
-      <p>학력</p>
-      <p>현 홍익대학교 미술대학 동양화과 재학</p>
+     <div class="cv-block">
+      <p class="cv-name">한승윤 (b.2003)</p>
+
+      <p class="cv-label">학력</p>
+      <p class="cv-entry">2027 홍익대학교 미술대학 동양화과</p>
+
+      <p class="cv-label">단체전</p>
+      <p class="cv-entry">2025 &lt;어떤 말들은 입 없이 전해지고&gt;, 배렴가옥, 서울</p>
     </div>
 
     <div class="cv-block">
-      <p>Han Seungyoon (b.2003)</p>
-      <p>education</p>
-      <p>Present, Oriental Painting, Hongik University, Seoul, Korea</p>
-    </div>
+      <p class="cv-name">Han Seungyoon (b.2003)</p>
 
-    <h2 class="contact-heading">Contact</h2>
-    <p>Instagram | <a href="https://www.instagram.com/han.s.yoon_archive/" target="_blank" rel="noopener noreferrer">@han.s.yoon_archive</a></p>
-    <p>Email | <a href="mailto:sungyun.ham@gmail.com">sungyun.ham@gmail.com</a></p>
-  </div>
+      <p class="cv-label">education</p>
+      <p class="cv-entry">2027 Oriental Painting, Hongik University, Seoul, Korea</p>
+
+      <p class="cv-label">group exhibitions</p>
+      <p class="cv-entry">2025 &lt;Some Words Are Conveyed Without a Mouth&gt;, Baeryeom House, Seoul, Korea</p>
+    </div>
+  
+      <h2 class="contact-heading">Contact</h2>
+     <p>Instagram | <a href="https://www.instagram.com/han.s.yoon_archive/" target="_blank" rel="noopener noreferrer">@han.s.yoon_archive</a></p>
+     <p>Email | <a href="mailto:sungyun.ham@gmail.com">sungyun.ham@gmail.com</a></p>
+    </div>
 `;
 
 const layout = document.getElementById("layout");
