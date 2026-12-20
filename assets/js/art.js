@@ -278,6 +278,28 @@ const statementHTML = `
     </div>
 
     <p class="statement-date">2026년 04월 29일 작성</p>
+  
+  <div class="statement-english" lang="en">
+
+  <h3>A Record of Things That Do Not Stay</h3>
+
+  <div class="statement-body">
+
+    <p>My gaze lingers on unfamiliar presences unexpectedly encountered within the familiar order of everyday life. Objects that emerge out of place within otherwise orderly surroundings evoke a sense of estrangement. They become part of everyday life in inexplicable ways, regardless of intention, only to disappear without warning. These precarious objects hold within them the air, temperature, and sounds of the moment. My gaze remains where the object and its surrounding sensations have yet to separate.</p>
+
+    <p>My practice begins with the precarious possibility that these presences may one day vanish. The unease that they might no longer be there upon my return gives rise to the act of recording. I remove the surrounding scenery and retain only the object to preserve the sensations of that encounter. Positioned at the center of an empty pictorial space, the object retains the impression it made when first discovered. Isolated from its surroundings, it is enlarged regardless of its actual size, revealing the sense of unfamiliarity it left upon my gaze.</p>
+
+    <p>Fine ink lines drawn with a delicate brush are a means of expressing these sensations. They recall the light touch of pencil marks in a diary, yet unlike graphite, which easily fades or is erased, ink penetrates the fibers of hanji. Through this process, I seek to hold onto unnamed presences that might otherwise escape the attention of others and be lost. Soft yet distinct lines of medium-toned ink overlap and pass one another, leaving traces of subtle movement. Through their dense repetition, a form gradually emerges, while countless lines within it continue to hold a sense of motion. Short, supple strokes follow the object's sudden appearance and seemingly imminent disappearance. The resulting form is closer to a momentary suspension of that movement.</p>
+
+    <p>Thin, translucent sunji reveals the precarious nature of these objects. Between the ink lines absorbed into the paper and the sunji that responds sensitively to even the slightest change, both the desire to preserve and the fragility of what is preserved become visible. The object remaining on the paper never becomes an established part of everyday life, retaining instead the unfamiliarity of the moment it was first encountered.</p>
+
+    <p>Within the layers of lines, something once passed unnoticed remains as an indelible trace. Without being fixed to a particular name or meaning, it lingers as the momentary disruption that caused my gaze to pause. Through meticulous and repeated gestures, I follow the traces of these sensations, sensing their presence. An object once overlooked resurfaces at an unexpected moment and is not easily erased, even after its disappearance. My practice follows these faint presences, attempting to record what may one day vanish.</p>
+
+  </div>
+
+  <p class="statement-date">Written on April 29, 2026</p>
+
+</div>
   </div>
 `;
 

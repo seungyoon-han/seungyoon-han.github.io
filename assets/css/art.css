@@ -642,6 +642,11 @@ body:not(.video) .statement-date {
   color: #aaa;
 }
 
+/* 회화 작가노트 - 국문과 영문 사이 간격 */
+body.art .statement-english {
+  margin-top: 80px;
+}
+
 /* ART 사이트 - 글씨 크기 및 자간 */
 body:not(.video) .sidebar h1 {
   font-size: 30px;
